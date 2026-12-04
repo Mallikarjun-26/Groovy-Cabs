@@ -221,15 +221,9 @@
     const includedKm=days*kmPerDay;
     const extraKm=distanceKm==null?null:Math.max(0,Math.ceil(distanceKm-includedKm));
     const extraRate=vehicle.local8Km??null;
-    const extraFare=extraKm===0?0:extraKm!=null&&extraRate!=null?extraKm*extraRate:null;
-    return {days,kmPerDay,distanceKm,includedKm,extraKm,extraRate,extraFare,baseFare:vehicle.outstation*days};
+    return {days,kmPerDay,distanceKm,includedKm,extraKm,extraRate,baseFare:vehicle.outstation*days};
   };
   const kmChargeText=rate=>rate==null?'To be confirmed':money(rate)+'/km';
-  const extraFareText=quote=>{
-    if(quote.extraFare==null)return 'To be confirmed';
-    if(quote.extraKm===0)return money(0);
-    return money(quote.extraFare)+' ('+quote.extraKm+' km × '+money(quote.extraRate)+'/km)';
-  };
   const packageQuote=vehicle=>{
     const airport=val('m-service')==='Airport';
     const trip=val('m-trip');
@@ -275,13 +269,12 @@
       'Included distance: '+quote.includedKm+' km ('+quote.kmPerDay+' km/day)',
       'Extra distance: '+(quote.extraKm==null?'To be confirmed':quote.extraKm+' km'),
       'Extra-kilometre rate: '+kmChargeText(quote.extraRate),
-      'Estimated extra-kilometre fare: '+extraFareText(quote),
       'Estimated total distance: '+distance,
       'The team confirms the final fare. Tolls, parking, permits and any night allowance may apply.'
     ].map(escape).join('<br>');
   };
   field('m-package-hours').addEventListener('input',updateFare);
-  const updateSummary=()=>{let v=data.vehicles.find(x=>x.id===field('m-vehicle').value),service=field('m-service').value,local=service==='Local',vehicleName=local?localVehicleNames[v.id]:v.name,q=service==='Outstation'?outstationQuote(v):null;const estimateText=q?`Indicative base fare ${money(q.baseFare)} (${money(v.outstation)} × ${q.days} day${q.days===1?'':'s'})`: `Indicative fare ${money(packageQuote(v).baseFare)}`;const distanceText=q?(q.distanceKm==null?'Route distance unavailable in the rate guide':`Approx. ${Math.round(q.distanceKm)} km`):'';const extrasText=q?`${q.extraKm==null?'Extra distance, if any, will be quoted after route confirmation.':q.extraKm?`${q.extraKm} km beyond the included ${q.includedKm} km; additional distance rate to be confirmed.`:`Within the included ${q.includedKm} km allowance.`}`:'';document.querySelector('#booking-summary').innerHTML=`<strong>Booking No: #${escape(state.bookingId)}</strong><br><strong>${escape(service)} · ${escape(field('m-trip').value)}</strong><br>${escape(val('m-pickup'))} → ${escape(val('m-drop'))}<br>${escape(val('m-date'))} at ${escape(val('m-time'))} · ${escape(field('m-passengers').value)} passenger(s)${q?`<br>${q.days} trip day${q.days===1?'':'s'} · ${escape(distanceText)} · ${escape(vehicleName)}<br><strong>${escape(estimateText)}</strong><br>Estimated extra-kilometre fare: ${escape(extraFareText(q))}`:`<br>${escape(vehicleName)} · ${escape(estimateText)}`}<br>${escape(val('m-name'))} · ${escape(val('m-phone'))}${val('m-email')?`<br>${escape(val('m-email'))}`:''}${val('m-request')?`<br>${escape(val('m-request'))}`:''}${q?`<br><span class="muted">${escape(extrasText)} Final quote subject to confirmation.</span>`:'<br><span class="muted">Final fare and availability to be confirmed.</span>'}`;let msg;if(q){const distanceLine=q.distanceKm==null?'• Estimated total distance: to be confirmed':`• Estimated total distance: ${Math.round(q.distanceKm)} km (round-trip route estimate, excludes local travel)`;const excessLine=q.extraKm==null?'• Extra distance: to be confirmed':`• Extra distance: ${q.extraKm} km estimated`;msg=`🚕 *GROOVY CABS · OUTSTATION BOOKING REQUEST*
+  const updateSummary=()=>{let v=data.vehicles.find(x=>x.id===field('m-vehicle').value),service=field('m-service').value,local=service==='Local',vehicleName=local?localVehicleNames[v.id]:v.name,q=service==='Outstation'?outstationQuote(v):null;const estimateText=q?`Indicative base fare ${money(q.baseFare)} (${money(v.outstation)} × ${q.days} day${q.days===1?'':'s'})`: `Indicative fare ${money(packageQuote(v).baseFare)}`;const distanceText=q?(q.distanceKm==null?'Route distance unavailable in the rate guide':`Approx. ${Math.round(q.distanceKm)} km`):'';const extrasText=q?`${q.extraKm==null?'Extra distance, if any, will be quoted after route confirmation.':q.extraKm?`${q.extraKm} km beyond the included ${q.includedKm} km; additional distance rate to be confirmed.`:`Within the included ${q.includedKm} km allowance.`}`:'';document.querySelector('#booking-summary').innerHTML=`<strong>Booking No: #${escape(state.bookingId)}</strong><br><strong>${escape(service)} · ${escape(field('m-trip').value)}</strong><br>${escape(val('m-pickup'))} → ${escape(val('m-drop'))}<br>${escape(val('m-date'))} at ${escape(val('m-time'))} · ${escape(field('m-passengers').value)} passenger(s)${q?`<br>${q.days} trip day${q.days===1?'':'s'} · ${escape(distanceText)} · ${escape(vehicleName)}<br><strong>${escape(estimateText)}</strong>`:`<br>${escape(vehicleName)} · ${escape(estimateText)}`}<br>${escape(val('m-name'))} · ${escape(val('m-phone'))}${val('m-email')?`<br>${escape(val('m-email'))}`:''}${val('m-request')?`<br>${escape(val('m-request'))}`:''}${q?`<br><span class="muted">${escape(extrasText)} Final quote subject to confirmation.</span>`:'<br><span class="muted">Final fare and availability to be confirmed.</span>'}`;let msg;if(q){const distanceLine=q.distanceKm==null?'• Estimated total distance: to be confirmed':`• Estimated total distance: ${Math.round(q.distanceKm)} km (round-trip route estimate, excludes local travel)`;const excessLine=q.extraKm==null?'• Extra distance: to be confirmed':`• Extra distance: ${q.extraKm} km estimated`;msg=`🚕 *GROOVY CABS · OUTSTATION BOOKING REQUEST*
 ${'━'.repeat(26)}
 *BOOKING #${state.bookingId}*
 
@@ -299,7 +292,6 @@ ${'━'.repeat(26)}
 ${excessLine}
 ${distanceLine}
 • Extra-kilometre rate: ${kmChargeText(q.extraRate)}
-• Estimated extra-kilometre fare: ${extraFareText(q)}
 
 *TERMS*
 • Driver allowance included. Tolls, parking and permits: actual charges.
