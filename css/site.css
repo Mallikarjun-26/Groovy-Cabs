@@ -469,7 +469,7 @@ img,svg,video,canvas{max-width:100%}
 .vehicle-carousel-rail>.vehicle-card>.vehicle-tag{top:11px;left:11px}
 
 /* Booking labels stay accessible while the form keeps a clean visual layout. */
-.booking-card .field label,.booking-modal .field label{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.booking-card .field label:not([for="q-date"],[for="q-time"]),.booking-modal .field label:not([for="m-date"],[for="m-time"]){position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .booking-card .booking-kicker,.booking-modal [data-booking-kicker]{display:none!important}
 
 /* Center the homepage hero on mobile for a balanced, focused first view. */
