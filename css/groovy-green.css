@@ -203,24 +203,24 @@ input:focus,select:focus,textarea:focus,.route-card:focus-visible{outline-color:
 .vehicle-carousel-rail .vehicle-card .btn,.vehicle-carousel-rail .btn-light{background:linear-gradient(135deg,#fbfff5,#e5f5d9);border-color:#4e9234;color:#172019;box-shadow:0 6px 14px #37572324}
 .vehicle-carousel-rail .btn-light:hover{background:#fff}
 
-/* Sage and Forest fleet rate cards */
+/* Midnight and Lime fleet rate cards */
 .home-rate-card.local-rate-card {
-  --fleet-sage: #e8f0e4;
-  --fleet-ink: #1c3928;
-  --fleet-forest: #2f6245;
-  --fleet-border: #bdd0be;
-  --fleet-detail: #395247;
+  --fleet-surface: #152640;
+  --fleet-ink: #f6faff;
+  --fleet-accent: #bcf27a;
+  --fleet-border: #51637e;
+  --fleet-detail: #ccd9eb;
   padding-top: 42px;
   border: 1px solid var(--fleet-border);
-  border-top: 3px solid var(--fleet-forest);
-  background: var(--fleet-sage);
+  border-top: 3px solid var(--fleet-accent);
+  background: var(--fleet-surface);
   color: var(--fleet-ink);
-  box-shadow: 0 16px 34px #1c392824, inset 0 1px #ffffffb8;
+  box-shadow: 0 16px 34px #121e302d, inset 0 1px #ffffff15;
 }
 
 .home-rate-card.local-rate-card:hover {
-  border-color: var(--fleet-forest);
-  box-shadow: 0 22px 42px #1c392832, inset 0 1px #ffffffcc;
+  border-color: var(--fleet-accent);
+  box-shadow: 0 22px 42px #121e3042, inset 0 1px #ffffff24;
 }
 
 .home-rate-card > img {
@@ -231,12 +231,12 @@ input:focus,select:focus,textarea:focus,.route-card:focus-visible{outline-color:
   object-fit: contain !important;
   object-position: center !important;
   transform: none !important;
-  background: linear-gradient(180deg, #f4f8f1, var(--fleet-sage)) !important;
+  background: linear-gradient(180deg, #203653, var(--fleet-surface)) !important;
   border-bottom: 1px solid var(--fleet-border);
 }
 
 .home-rate-card.local-rate-card .local-rate-content {
-  background: var(--fleet-sage);
+  background: var(--fleet-surface);
 }
 
 .home-rate-card .local-rate-content h3,
@@ -271,33 +271,33 @@ input:focus,select:focus,textarea:focus,.route-card:focus-visible{outline-color:
   padding: 0 13px;
   border: 1px solid var(--fleet-border);
   border-radius: 999px;
-  background: #d4e5d2;
+  background: #2a4160;
   color: var(--fleet-ink);
   font-size: .7rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: .02em;
   white-space: nowrap;
-  box-shadow: 0 4px 10px #1c39281a;
+  box-shadow: 0 4px 10px #101c2b29;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 .home-rate-card .home-rate-enquire {
   min-height: 46px;
-  border: 1px solid var(--fleet-forest);
+  border: 1px solid var(--fleet-accent);
   border-radius: 10px;
-  background: var(--fleet-forest);
-  color: #fff;
-  box-shadow: 0 8px 18px #1c39282e;
+  background: var(--fleet-accent);
+  color: #183026;
+  box-shadow: 0 8px 18px #101c2b2e;
   font-size: .86rem;
   font-weight: 700;
 }
 
 .home-rate-card .home-rate-enquire:hover {
-  background: #254f37;
-  color: #fff;
-  box-shadow: 0 11px 22px #1c392838;
+  background: #d0fa9e;
+  color: #183026;
+  box-shadow: 0 11px 22px #101c2b38;
 }
 
 .home-rate-card .home-rate-enquire:focus-visible {
