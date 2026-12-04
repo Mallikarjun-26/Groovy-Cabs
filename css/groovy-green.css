@@ -433,6 +433,26 @@ input:focus,select:focus,textarea:focus,.route-card:focus-visible{outline-color:
   main>.page-hero-outstation:before{background-image:url('https://images.unsplash.com/photo-1661158199166-5eeb99561ad7?auto=format&fit=crop&w=1400&q=85')!important;background-position:center 48%}
 }
 
+main > .page-hero-airport {
+  display: flex;
+  align-items: flex-end;
+}
+
+@media (max-width: 760px) {
+  main > .page-hero-airport {
+    padding-bottom: 42px;
+  }
+
+  main > .page-hero-airport > .wrap {
+    align-self: flex-end;
+    margin-top: 0;
+  }
+
+  main > .page-hero-airport .page-hero-actions {
+    display: none;
+  }
+}
+
 /* Compact the mobile footer into calm, readable two-column groups. */
 .footer .whatsapp-link{color:#173f27!important}
 .footer .whatsapp-link .whatsapp-icon{color:#000!important;fill:#000!important}
