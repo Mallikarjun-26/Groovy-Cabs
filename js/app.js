@@ -257,7 +257,7 @@
     const kmPerDay=vehicle.minKm||outstationKmPerDay;
     const distance=tripKilometres('m',kmPerDay,knownRouteDistance());
     const baseFare=vehicle.outstation*distance.days;
-    const rate=vehicle.outstationExtra;
+    const rate=vehicle.local8Km;
     const extraRate=Number.isFinite(rate)&&rate>0?rate:null;
     const extraFare=distance.extraKm===0?0
       :distance.extraKm!=null&&extraRate!=null?distance.extraKm*extraRate:null;
