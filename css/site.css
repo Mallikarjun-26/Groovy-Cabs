@@ -538,3 +538,10 @@ main .hero-copy>p,main .page-hero .wrap>p,main .section-head>p,main .journey-hea
   #quick-book input[type=date],#quick-book input[type=time]{height:46px!important;min-height:46px;color:#17241c!important;-webkit-text-fill-color:#17241c!important;color-scheme:light;font-size:.92rem!important;opacity:1}
   .booking-modal input[type=date],.booking-modal input[type=time]{height:48px!important;min-height:48px;color:#17241c!important;-webkit-text-fill-color:#17241c!important;color-scheme:light;font-size:.92rem!important;opacity:1}
 }
+
+#fare-preview .fare-vehicle-heading {
+  margin: 0 0 0.35em;
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.3;
+}
