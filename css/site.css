@@ -321,6 +321,10 @@ main .section{padding-block:clamp(58px,6.2vw,88px)}main .section-head{margin-bot
 .modal-close:hover{background:#eee8d8;transform:rotate(90deg)}
 .modal-panel>.eyebrow{margin:4px 48px 8px 0;color:#5b8c49;font-size:.66rem;letter-spacing:.14em}
 .modal-panel>h2{margin:0 48px 0 0;color:#202924;font-size:clamp(1.65rem,3.6vw,2.15rem);line-height:1.12;letter-spacing:-.045em}
+.modal-panel:has(> .modal-step[data-step="2"].active) > #modal-title {
+  margin-inline: 44px;
+  text-align: center;
+}
 .modal-progress{height:5px;margin:20px 0 26px;overflow:hidden;border-radius:99px;background:#e8e6dd}
 .modal-progress span{border-radius:inherit;background:linear-gradient(90deg,#263a30,#6ba24b);transition:width .32s ease}
 .modal-step .field-grid{gap:17px 14px}
