@@ -57,3 +57,14 @@
   border-radius: clamp(9px, 1.7vw, 15px);
   background: #101c12;
 }
+
+.about-video-quality {
+  margin: 12px auto 0;
+  text-align: center;
+}
+
+.about-video-quality a {
+  color: #24472c;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
