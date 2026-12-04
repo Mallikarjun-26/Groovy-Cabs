@@ -538,3 +538,20 @@ main .hero-copy>p,main .page-hero .wrap>p,main .section-head>p,main .journey-hea
   #quick-book input[type=date],#quick-book input[type=time]{height:46px!important;min-height:46px;color:#17241c!important;-webkit-text-fill-color:#17241c!important;color-scheme:light;font-size:.92rem!important;opacity:1}
   .booking-modal input[type=date],.booking-modal input[type=time]{height:48px!important;min-height:48px;color:#17241c!important;-webkit-text-fill-color:#17241c!important;color-scheme:light;font-size:.92rem!important;opacity:1}
 }
+
+#quick-book #q-pax {
+  color-scheme: dark;
+  color: #fff;
+  background-color: #111;
+  border-color: #444;
+}
+
+#quick-book #q-pax option {
+  color: #fff;
+  background-color: #111;
+}
+
+#quick-book #q-pax:focus-visible {
+  outline: 2px solid #6ba24b;
+  outline-offset: 2px;
+}
