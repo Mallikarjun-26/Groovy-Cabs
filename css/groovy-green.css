@@ -212,14 +212,13 @@ input:focus,select:focus,textarea:focus,.route-card:focus-visible{outline-color:
   --fleet-detail: #ccd9eb;
   padding-top: 42px;
   border: 1px solid var(--fleet-border);
-  border-top: 3px solid var(--fleet-accent);
   background: var(--fleet-surface);
   color: var(--fleet-ink);
   box-shadow: 0 16px 34px #121e302d, inset 0 1px #ffffff15;
 }
 
 .home-rate-card.local-rate-card:hover {
-  border-color: var(--fleet-accent);
+  border-color: #7385a0;
   box-shadow: 0 22px 42px #121e3042, inset 0 1px #ffffff24;
 }
 
