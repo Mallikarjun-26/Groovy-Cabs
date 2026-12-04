@@ -18,10 +18,10 @@
   const wa=(text='Hello, I would like to enquire about a cab booking.')=>{const number=String(cfg.whatsappNumber||'').replace(/\D/g,'');return number?`https://wa.me/${number}?text=${encodeURIComponent(text)}`:'#contact-details'};
   const header=`<a class="skip-link" href="#main">Skip to content</a><header class="nav"><div class="wrap nav-inner">${brand}<nav class="nav-links" id="primary-nav" aria-label="Main navigation">${nav.map(([n,u])=>`<a href="${u}" ${((page==='home'&&u==='/')||(page===u.split('/')[1])||(page==='route'&&n==='Routes'))?'aria-current="page"':''}>${n}</a>`).join('')}<a class="btn btn-primary mobile-menu-book" href="#book" data-conversion="booking_cta_click">Book a ride <span>↗</span></a></nav><div class="nav-actions"><a class="call-top link-arrow" href="${tel}" aria-label="Call Groovy Cabs">Call now</a><a class="btn btn-primary" href="#book" data-conversion="booking_cta_click">Book a ride <span>↗</span></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button></div></div></header>`;
   const mobileCta=`<aside class="mobile-cta" aria-label="Quick contact"><div class="mobile-cta-contact"><a class="mobile-contact-btn mobile-call" href="${tel}" aria-label="Call us" data-conversion="phone_call_click"><svg class="phone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2Z"/></svg><span>Call now</span></a><a class="mobile-contact-btn mobile-whatsapp" href="${wa()}" referrerpolicy="no-referrer" aria-label="Chat on WhatsApp" data-conversion="whatsapp_click">${whatsappIcon}<span>WhatsApp</span></a></div></aside>`;
-  const footer=`<footer class="footer" id="contact-details"><div class="wrap"><div class="footer-grid"><div>${brand}<p>Private rides around Bengaluru and across South India. Thoughtful journeys, with the details agreed before you go.</p></div><div><h3>Our services</h3><div class="footer-links"><a href="/airport-cabs/">Airport transfers</a><a href="/local-cabs/">Bengaluru by the hour</a><a href="/outstation-cabs/">Outstation journeys</a><a href="/routes/">Popular routes</a></div></div><div><h3>Explore</h3><div class="footer-links"><a href="/about/">About Groovy Cabs</a><a href="/contact/">Contact</a><a href="/terms/">Booking terms</a><a href="/privacy/">Privacy</a></div></div><div><h3>Get in touch</h3><div class="footer-links"><a href="${tel}">${cfg.phoneDisplay||'Phone details to be confirmed'}</a><a class="whatsapp-link" href="${wa()}" referrerpolicy="no-referrer">${whatsappIcon} WhatsApp our team</a><span class="footer-location">#3, 1st Main, Krishna Temple Road, Dwaraka Nagar, BSK 3rd Stage, Bengaluru 560085</span><span>Availability and fares confirmed directly.</span></div></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${cfg.brand||'Groovy Cabs'}. All rights reserved.</span></div></div></footer>${mobileCta}<div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-panel"><button class="modal-close" aria-label="Close booking">×</button><p class="eyebrow" data-booking-kicker aria-live="polite">STEP 1 OF 3 · TRIP DETAILS</p><h2 id="modal-title">Plan your trip</h2><div class="modal-progress" role="progressbar" aria-label="Booking progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span style="width:33%"></span></div><div class="modal-step active" data-step="1"><div class="field-grid"><div class="field full"><label for="m-service">Service</label><select id="m-service"><option>Airport</option><option>Local</option><option>Outstation</option></select></div><div class="field"><label for="m-pickup">Pickup</label><input id="m-pickup" required placeholder="Pickup location"></div><div class="field"><label for="m-drop">Destination</label><input id="m-drop" required placeholder="Where to?"></div><div class="field"><label for="m-date">Date</label><input id="m-date" type="date" required></div><div class="field"><label for="m-time">Time</label><input id="m-time" type="time" required></div><div class="field"><label for="m-passengers">Passengers</label><select id="m-passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div><div class="field"><label for="m-trip">Trip type</label><select id="m-trip"><option>One-way</option><option>Round-trip</option><option>Local · 4 hours</option><option>Local · 8 hours</option></select></div><div class="field" data-outstation-only hidden><label for="m-days">Trip days</label><input id="m-days" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" placeholder="Number of trip days"></div><div class="field full" data-outstation-only hidden><label for="m-distance">Approximate total distance (km), optional</label><input id="m-distance" type="number" min="1" step="1" inputmode="numeric" placeholder="Approximate total km (optional)"></div></div><p class="status-message" aria-live="polite"></p><div class="modal-actions"><span></span><button class="btn btn-primary" data-next="2">Choose a vehicle →</button></div></div><div class="modal-step" data-step="2"><div class="field"><label for="m-vehicle">Vehicle</label><select id="m-vehicle"></select></div><div class="summary-box" id="fare-preview"></div><p class="status-message" aria-live="polite"></p><div class="modal-actions"><button class="btn btn-light" data-next="1">← Back</button><button class="btn btn-primary" data-next="3">Your details →</button></div></div><div class="modal-step" data-step="3"><div class="field-grid"><div class="field"><label for="m-name">Your name</label><input id="m-name" required autocomplete="name" placeholder="Your name"></div><div class="field"><label for="m-phone">Phone number</label><input id="m-phone" required type="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" placeholder="Mobile number"></div><div class="field full"><label for="m-email">Email (optional)</label><input id="m-email" type="email" autocomplete="email" placeholder="Email address (optional)"></div><div class="field full"><label for="m-request">Anything else? (optional)</label><textarea id="m-request" placeholder="Flight number, child seat, luggage…"></textarea></div></div><div class="modal-actions"><button class="btn btn-light" data-next="2">← Back</button><button class="btn btn-primary" type="button" data-send-booking>Send booking on WhatsApp ↗</button></div></div><div class="modal-step" data-step="4"><div class="summary-box" id="booking-summary"></div><div class="modal-actions"><button class="btn btn-light" data-next="3">← Edit</button><a class="btn whatsapp-cta" id="confirm-whatsapp" href="#contact-details" target="_blank" rel="noopener">Request confirmation ↗</a></div></div></div></div>`;
+  const footer=`<footer class="footer" id="contact-details"><div class="wrap"><div class="footer-grid"><div>${brand}<p>Private rides around Bengaluru and across South India. Thoughtful journeys, with the details agreed before you go.</p></div><div><h3>Our services</h3><div class="footer-links"><a href="/airport-cabs/">Airport transfers</a><a href="/local-cabs/">Bengaluru by the hour</a><a href="/outstation-cabs/">Outstation journeys</a><a href="/routes/">Popular routes</a></div></div><div><h3>Explore</h3><div class="footer-links"><a href="/about/">About Groovy Cabs</a><a href="/contact/">Contact</a><a href="/terms/">Booking terms</a><a href="/privacy/">Privacy</a></div></div><div><h3>Get in touch</h3><div class="footer-links"><a href="${tel}">${cfg.phoneDisplay||'Phone details to be confirmed'}</a><a class="whatsapp-link" href="${wa()}" referrerpolicy="no-referrer">${whatsappIcon} WhatsApp our team</a><span class="footer-location">#3, 1st Main, Krishna Temple Road, Dwaraka Nagar, BSK 3rd Stage, Bengaluru 560085</span><span>Availability and fares confirmed directly.</span></div></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${cfg.brand||'Groovy Cabs'}. All rights reserved.</span></div></div></footer>${mobileCta}<div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-panel"><button class="modal-close" aria-label="Close booking">×</button><p class="eyebrow" data-booking-kicker aria-live="polite">STEP 1 OF 2 · TRIP DETAILS</p><h2 id="modal-title">Plan your trip</h2><div class="modal-progress" role="progressbar" aria-label="Booking progress" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1"><span style="width:50%"></span></div><div class="modal-step active" data-step="1"><div class="field-grid"><div class="field full"><label for="m-service">Service</label><select id="m-service"><option>Airport</option><option>Local</option><option>Outstation</option></select></div><div class="field"><label for="m-pickup">Pickup</label><input id="m-pickup" required maxlength="180" placeholder="Pickup location"></div><div class="field"><label for="m-drop">Destination</label><input id="m-drop" required maxlength="180" placeholder="Where to?"></div><div class="field"><label for="m-date">Date (IST)</label><input id="m-date" type="date" required></div><div class="field"><label for="m-time">Time (IST)</label><input id="m-time" type="time" required></div><div class="field"><label for="m-passengers">Passengers</label><select id="m-passengers" required></select></div><div class="field"><label for="m-trip">Trip type</label><select id="m-trip"><option>One-way</option><option>Round-trip</option><option>Local · 4 hours</option><option>Local · 8 hours</option><option>Local · Full day</option></select></div><div class="field" data-outstation-only hidden><label for="m-days">Trip days</label><input id="m-days" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" placeholder="Number of trip days"></div><div class="field full" data-outstation-only hidden><label for="m-distance">Approximate total distance (km), optional</label><input id="m-distance" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="Approximate total km (optional)"></div></div><p class="status-message" aria-live="polite"></p><div class="modal-actions"><span></span><button class="btn btn-primary" data-next="2">Continue →</button></div></div><div class="modal-step" data-step="2"><p class="summary-box" id="booking-trip-recap"></p><div class="field"><label for="m-vehicle">Vehicle</label><select id="m-vehicle" required></select></div><div class="summary-box" id="fare-preview"></div><div class="field-grid"><div class="field"><label for="m-name">Your name</label><input id="m-name" required maxlength="100" autocomplete="name" placeholder="Your name"></div><div class="field"><label for="m-phone">Phone number</label><input id="m-phone" required type="tel" autocomplete="tel" placeholder="Mobile number"></div><div class="field full"><label for="m-email">Email (optional)</label><input id="m-email" type="email" maxlength="254" autocomplete="email" placeholder="Email address (optional)"></div><div class="field full"><label for="m-request">Anything else? (optional)</label><textarea id="m-request" maxlength="600" placeholder="Flight number, child seat, luggage…"></textarea></div></div><p class="status-message" id="booking-status" role="status">Review your request and tap Send in WhatsApp.</p><div class="modal-actions"><button class="btn btn-light" data-next="1">← Edit trip</button><button class="btn btn-primary" type="button" data-send-booking>Continue to WhatsApp ↗</button></div></div><div class="modal-step" data-step="4"><div class="summary-box" id="booking-summary"></div><div class="modal-actions"><button class="btn btn-light" data-next="2">← Edit</button><a class="btn whatsapp-cta" id="confirm-whatsapp" href="#contact-details" target="_blank" rel="noopener">Request confirmation ↗</a></div></div></div></div>`;
   const localVehicleNames=Object.fromEntries(data.vehicles.map(v=>[v.id,v.name]));
   const localVehicleSeats=Object.fromEntries(data.vehicles.map(v=>[v.id,v.seats]));
-  const bookCard=`<form class="booking-card" id="quick-book"><h2>Plan your ride</h2><div class="service-tabs" role="group" aria-label="Choose a service"><button type="button" class="active" aria-pressed="true" data-service="Airport">Airport</button><button type="button" aria-pressed="false" data-service="Local">Local</button><button type="button" aria-pressed="false" data-service="Outstation">Outstation</button></div><div class="field-grid"><div class="field"><label for="q-pickup">Pickup</label><input id="q-pickup" required placeholder="Pickup area" autocomplete="street-address"></div><div class="field"><label for="q-drop">${page==='home'?'Destination':'Drop-off / destination'}</label><input id="q-drop" required placeholder="Where to?"></div><div class="field"><label for="q-date">Date</label><input id="q-date" type="date" required></div><div class="field"><label for="q-time">Time</label><input id="q-time" type="time" required></div><div class="field full" data-outstation-only hidden><label for="q-days">Trip days</label><input id="q-days" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" placeholder="Number of trip days"></div><div class="field full"><label for="q-phone">Your contact number</label><input id="q-phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="Mobile number"></div><details class="booking-options"><summary><span>Add trip preferences</span><span class="booking-options-icon" aria-hidden="true">＋</span></summary><div class="booking-option-grid"><div class="field"><label for="q-pax">Passengers</label><select id="q-pax"><option>1 passenger</option><option>2 passengers</option><option>3 passengers</option><option>4 passengers</option><option>5 passengers</option><option>6 passengers</option><option>7+ passengers</option></select></div><div class="field"><label for="q-vehicle">Vehicle preference</label><select id="q-vehicle"><option>Select vehicle</option>${data.vehicles.map(v=>`<option>${escape(localVehicleNames[v.id]||v.name)}</option>`).join('')}</select></div></div></details></div><button class="btn btn-primary" type="submit">Continue to booking <span>→</span></button></form>`;
+  const bookCard=`<form class="booking-card" id="quick-book"><h2>Plan your ride</h2><div class="service-tabs" role="group" aria-label="Choose a service"><button type="button" class="active" aria-pressed="true" data-service="Airport">Airport</button><button type="button" aria-pressed="false" data-service="Local">Local</button><button type="button" aria-pressed="false" data-service="Outstation">Outstation</button></div><div class="field-grid"><div class="field"><label for="q-pickup">Pickup</label><input id="q-pickup" required maxlength="180" placeholder="Pickup area" autocomplete="street-address"></div><div class="field"><label for="q-drop">${page==='home'?'Destination':'Drop-off / destination'}</label><input id="q-drop" required maxlength="180" placeholder="Where to?"></div><div class="field"><label for="q-date">Date (IST)</label><input id="q-date" type="date" required></div><div class="field"><label for="q-time">Time (IST)</label><input id="q-time" type="time" required></div><div class="field full" data-outstation-only hidden><label for="q-days">Trip days</label><input id="q-days" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" placeholder="Number of trip days"></div><div class="field full"><label for="q-phone">Your contact number</label><input id="q-phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Mobile number"></div><details class="booking-options"><summary><span>Add trip preferences</span><span class="booking-options-icon" aria-hidden="true">＋</span></summary><div class="booking-option-grid"><div class="field"><label for="q-pax">Passengers</label><select id="q-pax" required></select></div><div class="field"><label for="q-vehicle">Vehicle preference</label><select id="q-vehicle"><option value="">Any suitable vehicle</option></select></div></div></details></div><button class="btn btn-primary" type="submit">Continue <span>→</span></button></form>`;
   const vehicleCarousel=(mode)=>homeRateCarousel(mode);
   const homeRates=data.vehicles;
   const rateRows=(v,mode)=>v.groupOnly?[['Outstation · min. 300 km/day',v.outstation]]:mode==='airport'?[['Airport · up to 35 km',v.airport]]:mode==='local'?[['Local · 4 hr / 40 km',v.local4],['Local · 8 hr / 80 km',v.local8],['Local · full day / 300 km',v.fullDay]]:mode==='outstation'?[['Outstation · min. 300 km/day',v.outstation]]:[['Airport · up to 35 km',v.airport],['Local · 4 hr / 40 km',v.local4],['Local · 8 hr / 80 km',v.local8],['Local · full day / 300 km',v.fullDay],['Outstation · min. 300 km/day',v.outstation]];
@@ -60,18 +60,161 @@
   document.addEventListener('click',event=>{const target=event.target instanceof Element?event.target:null;if(!target)return;const link=target.closest('a[href]'),booking=target.closest('[data-book-service]');let eventName=link?.dataset.conversion||'';if(!eventName&&link?.href.startsWith('tel:'))eventName='phone_call_click';if(!eventName&&/^https:\/\/wa\.me\//i.test(link?.href||''))eventName='whatsapp_click';if(booking)eventName=booking.dataset.bookService==='Outstation'?'outstation_quote_click':booking.dataset.bookService.toLowerCase()+'_booking_click';if(link?.matches('[data-route-link]'))eventName='route_cta_click';if(eventName){const payload={event:eventName,page_path:location.pathname,service:booking?.dataset.bookService||undefined};window.dataLayer.push(payload);window.dispatchEvent(new CustomEvent('groovy:conversion',{detail:payload}))}},true);
   document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.parentElement,open=!item.classList.contains('open');item.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.lastElementChild.textContent=open?'−':'+'}));
   const menuBtn=document.querySelector('.menu-toggle'),menu=document.querySelector('.nav-links');if(menuBtn&&menu){const setMenuOpen=open=>{menu.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.classList.toggle('menu-open',open);if(open)menu.scrollTop=0};menuBtn.addEventListener('click',()=>setMenuOpen(menuBtn.getAttribute('aria-expanded')!=='true'));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.classList.contains('open'))setMenuOpen(false)});document.addEventListener('click',event=>{if(menu.classList.contains('open')&&!menu.contains(event.target)&&!menuBtn.contains(event.target))setMenuOpen(false)})}
-  document.querySelectorAll('.service-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.service-tabs button').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});const quickVehicle=document.querySelector('#q-vehicle');if(quickVehicle){const previous=quickVehicle.value,available=data.vehicles;quickVehicle.innerHTML='<option>Select vehicle</option>'+available.map(v=>`<option>${escape(v.name)}</option>`).join('');if(available.some(v=>v.name===previous))quickVehicle.value=previous}}));
-  const modal=document.querySelector('#booking-modal'), modalClose=modal.querySelector('.modal-close'), state={service:'Airport',vehicle:data.vehicles[0]?.id,bookingId:'',trigger:null};
-  const syncOutstationFields=(service=state.service)=>{const outstation=service==='Outstation';document.querySelectorAll('[data-outstation-only]').forEach(el=>{el.hidden=!outstation});document.querySelector('#m-days').required=outstation;document.querySelector('#m-days').min=outstation?'2':'1';document.querySelector('#q-days').min=outstation?'2':'1';if(outstation){if(Number(document.querySelector('#m-days').value)<2)document.querySelector('#m-days').value='2';if(Number(document.querySelector('#q-days').value)<2)document.querySelector('#q-days').value='2';const oneWay=field('m-trip').querySelector('option[value="One-way"]');if(oneWay)oneWay.hidden=true;field('m-trip').value='Round-trip'}else{const oneWay=field('m-trip').querySelector('option[value="One-way"]');if(oneWay)oneWay.hidden=false}};
-  const openModal=(service='Airport',vehicle='')=>{state.service=service;state.trigger=document.activeElement;const now=new Date(),stamp=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;state.bookingId=`CAB-${stamp}-${Math.floor(1000+Math.random()*9000)}`;if(vehicle)state.vehicle=vehicle;document.querySelector('#m-service').value=service;syncOutstationFields(service);modal.classList.add('open');document.body.style.overflow='hidden';showStep(1);setTimeout(()=>document.querySelector('#m-pickup').focus(),40)};
-  const closeModal=()=>{modal.classList.remove('open');document.body.style.overflow='';state.trigger?.focus?.()};
-  const showStep=n=>{const copy={1:['STEP 1 OF 3 · TRIP DETAILS','Plan your trip'],2:['STEP 2 OF 3 · VEHICLE','Choose your car'],3:['STEP 3 OF 3 · CONTACT','Your details'],4:['BOOKING SUMMARY','Review your trip']}[n]||['BOOKING','Plan your ride'];modal.querySelector('[data-booking-kicker]').textContent=copy[0];modal.querySelector('#modal-title').textContent=copy[1];modal.querySelector('.modal-progress').setAttribute('aria-valuenow',String(Math.min(n,3)));modal.querySelectorAll('.modal-step').forEach(s=>s.classList.toggle('active',Number(s.dataset.step)===n));modal.querySelector('.modal-progress span').style.width=`${n===1?33:n===2?66:100}%`;if(n===2){const sel=document.querySelector('#m-vehicle');sel.innerHTML=data.vehicles.map(v=>{const local=state.service==='Local';const name=local?localVehicleNames[v.id]:v.name;const seats=local?localVehicleSeats[v.id]:v.seats;return `<option value="${escape(v.id)}">${escape(name)} · ${escape(seats)} seats</option>`}).join('');sel.value=state.vehicle;updateFare()}if(n===4)updateSummary()};
-  const field=id=>document.querySelector('#'+id);const val=id=>field(id).value.trim();
+  const modal=document.querySelector('#booking-modal');
+  const modalClose=modal.querySelector('.modal-close');
+  const state={service:'Airport',vehicle:'',bookingId:'',trigger:null,quickDraft:null};
+  const field=id=>document.getElementById(id);
+  const val=id=>field(id).value.trim();
+  ['m-passengers','q-pax'].forEach(id=>field(id)?.replaceChildren(...Array.from({length:21},(_,index)=>new Option(String(index+1),String(index+1)))));
+  const tripTypes={
+    Airport:['One-way','Round-trip'],
+    Local:['Local · 4 hours','Local · 8 hours','Local · Full day'],
+    Outstation:['Round-trip']
+  };
+  const bengaluruClock=new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  });
+  const bookingTime=()=>{
+    const parts=Object.fromEntries(bengaluruClock.formatToParts(new Date()).map(part=>[part.type,part.value]));
+    return {date:[parts.year,parts.month,parts.day].join('-'),time:parts.hour+':'+parts.minute};
+  };
+  const syncTripFields=(prefix,service)=>{
+    const outstation=service==='Outstation';
+    const days=field(prefix+'-days');
+    if(days){
+      days.closest('[data-outstation-only]').hidden=!outstation;
+      days.disabled=!outstation;
+      days.required=outstation;
+      days.min='2';
+      if(outstation&&days.value==='1')days.value='2';
+    }
+    const distance=field(prefix+'-distance');
+    if(distance){
+      distance.closest('[data-outstation-only]').hidden=!outstation;
+      distance.disabled=!outstation;
+    }
+    const trip=field(prefix+'-trip');
+    if(trip&&tripTypes[service]){
+      const previous=trip.value;
+      trip.replaceChildren(...tripTypes[service].map(label=>new Option(label,label)));
+      if(tripTypes[service].includes(previous))trip.value=previous;
+    }
+  };
+  const vehiclesFor=(service,passengers)=>data.vehicles.filter(vehicle=>
+    (service==='Outstation'||!vehicle.groupOnly)&&parseInt(vehicle.seats,10)>=parseInt(passengers,10));
+  const syncQuickVehicles=()=>{
+    const service=document.querySelector('.service-tabs .active')?.dataset.service;
+    const select=field('q-vehicle');
+    if(!select)return;
+    const previous=select.value;
+    select.replaceChildren(new Option('Any suitable vehicle',''),
+      ...vehiclesFor(service,val('q-pax')).map(vehicle=>new Option(vehicle.name,vehicle.id)));
+    if([...select.options].some(option=>option.value===previous))select.value=previous;
+    syncTripFields('q',service);
+  };
+  const showStep=(step,focus=true)=>{
+    const [kicker,title]={
+      1:['STEP 1 OF 2 · TRIP DETAILS','Plan your trip'],
+      2:['STEP 2 OF 2 · CAR & CONTACT','Finish your request'],
+      4:['BOOKING SUMMARY','Review your trip']
+    }[step];
+    modal.querySelector('[data-booking-kicker]').textContent=kicker;
+    modal.querySelector('#modal-title').textContent=title;
+    modal.querySelector('.modal-progress').setAttribute('aria-valuenow',String(Math.min(step,2)));
+    modal.querySelector('.modal-progress span').style.width=step===1?'50%':'100%';
+    modal.querySelectorAll('.modal-step').forEach(panel=>panel.classList.toggle('active',Number(panel.dataset.step)===step));
+    if(step===2){
+      const select=field('m-vehicle');
+      const choices=vehiclesFor(state.service,val('m-passengers'));
+      select.replaceChildren(...choices.map(vehicle=>new Option(vehicle.name+' · '+vehicle.seats+' seats',vehicle.id)));
+      const preferred=choices.find(vehicle=>vehicle.id===state.vehicle);
+      select.value=preferred?.id||choices[0]?.id||'';
+      field('booking-trip-recap').textContent=[state.service, val('m-trip'), val('m-pickup')+' → '+val('m-drop'),
+        val('m-date')+' at '+val('m-time')+' IST', val('m-passengers')+' passenger(s)'].join(' · ');
+      const status=field('booking-status');
+      status.textContent=state.vehicle&&!preferred
+        ?'Your previous vehicle does not fit this trip. Check the selected vehicle before continuing.'
+        :'Review your request and tap Send in WhatsApp.';
+      state.vehicle=select.value;
+      updateFare();
+    }
+    if(step===4)updateSummary();
+    if(focus)modal.querySelector('.modal-step.active input, .modal-step.active select, .modal-step.active a')?.focus();
+  };
+  const openModal=(service='Airport',vehicle='',fromQuick=false)=>{
+    state.trigger=document.activeElement;
+    const quickValues=fromQuick?Object.fromEntries(
+      ['pickup','drop','date','time','phone','pax','days'].map(name=>[name,val('q-'+name)])
+    ):null;
+    const draft=fromQuick?JSON.stringify({service,vehicle,quickValues}):null;
+    const resuming=draft!==null&&draft===state.quickDraft;
+    if(!resuming){
+      state.service=service;
+      state.vehicle=vehicle;
+      const stamp=bookingTime().date.replaceAll('-','');
+      state.bookingId='CAB-'+stamp+'-'+Math.floor(1000+Math.random()*9000);
+      field('m-service').value=service;
+      syncTripFields('m',service);
+      if(quickValues){
+        if(quickValues.pickup!==val('m-pickup')||quickValues.drop!==val('m-drop'))field('m-distance').value='';
+        const mapping={pickup:'pickup',drop:'drop',date:'date',time:'time',phone:'phone',pax:'passengers'};
+        Object.entries(mapping).forEach(([source,target])=>{field('m-'+target).value=quickValues[source]});
+        if(service==='Outstation')field('m-days').value=quickValues.days;
+      }
+      state.quickDraft=draft;
+    }
+    const now=bookingTime();
+    field('m-date').min=now.date;
+    modal.classList.add('open');
+    document.body.style.overflow='hidden';
+    showStep(fromQuick?2:1);
+  };
+  const closeModal=()=>{
+    modal.classList.remove('open');
+    document.body.style.overflow='';
+    state.trigger?.focus?.();
+  };
+  const validate=(id,message='')=>{
+    const input=field(id);
+    input.setCustomValidity(message);
+    const valid=input.reportValidity();
+    if(!valid){
+      input.closest('details')?.setAttribute('open','');
+      input.focus();
+      input.reportValidity();
+    }
+    input.setCustomValidity('');
+    return valid;
+  };
+  const hasText=value=>/[\p{L}\p{N}]/u.test(value);
+  const placeKey=value=>value.toLocaleLowerCase('en-IN').replace(/[^\p{L}\p{N}]/gu,'');
+  const validatePhone=id=>{
+    const phone=val(id);
+    const digits=phone.replace(/\D/g,'');
+    return validate(id, /^\+?[\d() .-]+$/.test(phone)&&digits.length>=8&&digits.length<=15
+      ?'' :'Enter a phone number with 8 to 15 digits, including the country code if needed.');
+  };
+  const validateTrip=(prefix,service)=>{
+    const pickup=prefix+'-pickup',drop=prefix+'-drop',date=prefix+'-date',time=prefix+'-time';
+    const now=bookingTime();
+    field(date).min=now.date;
+    if(!validate(pickup,hasText(val(pickup))?'':'Enter a pickup location.'))return false;
+    if(!validate(drop,hasText(val(drop))?'':'Enter a destination.'))return false;
+    if(service!=='Local'&&placeKey(val(pickup))===placeKey(val(drop)))
+      return validate(drop,'Choose a destination different from pickup.');
+    if(!validate(date)||!validate(time))return false;
+    if(val(date)===now.date&&val(time)<=now.time)
+      return validate(time,'Choose a future pickup time in Bengaluru (IST).');
+    if(service==='Outstation'&&(!validate(prefix+'-days')||(prefix==='m'&&!validate('m-distance'))))return false;
+    const passengers=prefix==='q'?'q-pax':'m-passengers';
+    return validate(passengers,vehiclesFor(service,val(passengers)).length?'':'Choose a passenger count supported by this service.');
+  };
   const normalizedPlace=value=>String(value||'').toLocaleLowerCase('en-IN').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   const knownRouteDistance=()=>{const pickup=normalizedPlace(val('m-pickup')),drop=normalizedPlace(val('m-drop')),bengaluru=['bengaluru','bangalore','blr'].some(name=>pickup.includes(name)||drop.includes(name));if(!bengaluru)return null;const fromBengaluru=['bengaluru','bangalore','blr'].some(name=>pickup.includes(name));const place=fromBengaluru?drop:pickup;const route=data.routes.find(item=>{const name=normalizedPlace(item.name);return name&&place.includes(name)});const match=route?.distance?.match(/([\d,]+)\s*km/i);if(!match)return null;const km=Number(match[1].replaceAll(',',''));return km*(field('m-trip').value==='Round-trip'?2:1)};
   const outstationQuote=(v=data.vehicles.find(x=>x.id===field('m-vehicle').value)||data.vehicles[0])=>{const days=Math.min(30,Math.max(2,Number(field('m-days').value)||2)),manualKm=Number(field('m-distance').value),distanceKm=manualKm>0?manualKm:knownRouteDistance(),includedKm=(v.minKm||300)*days,extraKm=distanceKm==null?null:Math.max(0,Math.ceil(distanceKm-includedKm)),baseFare=(v.outstation||0)*days;return{days,distanceKm,includedKm,extraKm,baseFare,amount:baseFare}};
-  const fare=()=>{let v=data.vehicles.find(x=>x.id===field('m-vehicle').value)||data.vehicles[0],trip=field('m-trip').value,service=field('m-service').value;if(service==='Local')return trip.includes('8 hours')?v.local8:v.local4;if(service==='Outstation')return outstationQuote(v).amount;if(service==='Airport')return v.airport;return 0};
-  const updateFare=()=>{let v=data.vehicles.find(x=>x.id===field('m-vehicle').value)||data.vehicles[0],trip=field('m-trip').value,service=field('m-service').value,local=service==='Local',name=local?localVehicleNames[v.id]:v.name,seats=local?localVehicleSeats[v.id]:v.seats;if(service==='Outstation'){const q=outstationQuote(v),distance=q.distanceKm==null?'Not available for this route':`${Math.round(q.distanceKm)} km${field('m-distance').value?' (entered)':''}`,extra=q.extraKm==null?'Additional distance, if any, will be quoted by the team.':q.extraKm?`${q.extraKm} km beyond the included ${q.includedKm} km will be quoted separately.`:`Within the ${q.includedKm} km included allowance.`;document.querySelector('#fare-preview').innerHTML=`<strong>${escape(name)}</strong> · ${escape(seats)} seats<br><strong>Indicative base fare: ${money(q.baseFare)}</strong> <span class="muted">(${money(v.outstation)} × ${q.days} day${q.days===1?'':'s'})</span><br>Trip distance: ${escape(distance)} · Included: ${q.includedKm} km<br>${escape(extra)}<br><span class="muted">Tolls, parking, permits and any night allowance are extra.</span>`;return}document.querySelector('#fare-preview').innerHTML=`<strong>${escape(name)}</strong> · ${escape(seats)} seats<br><strong>Indicative fare: ${money(fare())}</strong> ${service==='Local'?`· ${trip.includes('8 hours')?'8 hours / 80 km':'4 hours / 40 km'}`:''}<br><span class="muted">Tolls, parking and applicable extras confirmed separately.</span>`};
+  const fare=()=>{let v=data.vehicles.find(x=>x.id===field('m-vehicle').value)||data.vehicles[0],trip=field('m-trip').value,service=field('m-service').value;if(service==='Local')return trip.includes('Full day')?v.fullDay:trip.includes('8 hours')?v.local8:v.local4;if(service==='Outstation')return outstationQuote(v).amount;if(service==='Airport')return v.airport;return 0};
+  const updateFare=()=>{let v=data.vehicles.find(x=>x.id===field('m-vehicle').value)||data.vehicles[0],trip=field('m-trip').value,service=field('m-service').value,local=service==='Local',name=local?localVehicleNames[v.id]:v.name,seats=local?localVehicleSeats[v.id]:v.seats;if(service==='Outstation'){const q=outstationQuote(v),distance=q.distanceKm==null?'Not available for this route':`${Math.round(q.distanceKm)} km${field('m-distance').value?' (entered)':''}`,extra=q.extraKm==null?'Additional distance, if any, will be quoted by the team.':q.extraKm?`${q.extraKm} km beyond the included ${q.includedKm} km will be quoted separately.`:`Within the ${q.includedKm} km included allowance.`;document.querySelector('#fare-preview').innerHTML=`<strong>${escape(name)}</strong> · ${escape(seats)} seats<br><strong>Indicative base fare: ${money(q.baseFare)}</strong> <span class="muted">(${money(v.outstation)} × ${q.days} day${q.days===1?'':'s'})</span><br>Trip distance: ${escape(distance)} · Included: ${q.includedKm} km<br>${escape(extra)}<br><span class="muted">Tolls, parking, permits and any night allowance are extra.</span>`;return}document.querySelector('#fare-preview').innerHTML=`<strong>${escape(name)}</strong> · ${escape(seats)} seats<br><strong>Indicative fare: ${money(fare())}</strong> ${service==='Local'?`· ${trip.includes('Full day')?'Full day / 300 km':trip.includes('8 hours')?'8 hours / 80 km':'4 hours / 40 km'}`:''}<br><span class="muted">Tolls, parking and applicable extras confirmed separately.</span>`};
   const updateSummary=()=>{let v=data.vehicles.find(x=>x.id===field('m-vehicle').value),service=field('m-service').value,local=service==='Local',vehicleName=local?localVehicleNames[v.id]:v.name,q=service==='Outstation'?outstationQuote(v):null;const estimateText=q?`Indicative base fare ${money(q.baseFare)} (${money(v.outstation)} × ${q.days} day${q.days===1?'':'s'})`: `Indicative fare ${money(fare())}`;const distanceText=q?(q.distanceKm==null?'Route distance unavailable in the rate guide':`Approx. ${Math.round(q.distanceKm)} km`):'';const extrasText=q?`${q.extraKm==null?'Extra distance, if any, will be quoted after route confirmation.':q.extraKm?`${q.extraKm} km beyond the included ${q.includedKm} km; additional distance rate to be confirmed.`:`Within the included ${q.includedKm} km allowance.`}`:'';document.querySelector('#booking-summary').innerHTML=`<strong>Booking No: #${escape(state.bookingId)}</strong><br><strong>${escape(service)} · ${escape(field('m-trip').value)}</strong><br>${escape(val('m-pickup'))} → ${escape(val('m-drop'))}<br>${escape(val('m-date'))} at ${escape(val('m-time'))} · ${escape(field('m-passengers').value)} passenger(s)${q?`<br>${q.days} trip day${q.days===1?'':'s'} · ${escape(distanceText)} · ${escape(vehicleName)}<br><strong>${escape(estimateText)}</strong>`:`<br>${escape(vehicleName)} · ${escape(estimateText)}`}<br>${escape(val('m-name'))} · ${escape(val('m-phone'))}${val('m-email')?`<br>${escape(val('m-email'))}`:''}${val('m-request')?`<br>${escape(val('m-request'))}`:''}${q?`<br><span class="muted">${escape(extrasText)} Final quote subject to confirmation.</span>`:'<br><span class="muted">Final fare and availability to be confirmed.</span>'}`;let msg;if(q){const distanceLine=q.distanceKm==null?'• Distance: confirm with team':`• Distance: ${Math.round(q.distanceKm)} km`;const excessLine=q.extraKm==null?'• Extra distance/rate: confirm with team':q.extraKm?`• Extra ${q.extraKm} km: rate to be confirmed`:`• Extra distance: none within ${q.includedKm} km`;msg=`🚕 *GROOVY CABS · OUTSTATION BOOKING REQUEST*
 ${'━'.repeat(26)}
 *BOOKING #${state.bookingId}*
@@ -115,18 +258,61 @@ Please confirm the booking and final trip amount.`}else{msg=`🚕 *GROOVY CABS �
 • Special request: ${val('m-request')||'None'}
 
 Please confirm availability and final fare.`}let link=document.querySelector('#confirm-whatsapp');link.referrerPolicy='no-referrer';link.href=wa(msg);link.innerHTML=`${whatsappIcon} Continue on WhatsApp ↗`;link.setAttribute('aria-label','Continue to WhatsApp and send your booking request');document.querySelectorAll('#booking-summary .config-note').forEach(note=>note.remove());if(cfg.whatsappNumber){link.onclick=null;link.removeAttribute('aria-disabled');link.removeAttribute('title');link.removeAttribute('tabindex')}if(!cfg.whatsappNumber){link.href='#whatsapp-config';link.onclick=e=>e.preventDefault();link.setAttribute('aria-disabled','true');link.setAttribute('tabindex','-1');link.title='The operator WhatsApp number has not been configured yet.';link.textContent='WhatsApp not configured';document.querySelector('#booking-summary').insertAdjacentHTML('beforeend','<br><strong class="config-note">Booking details are ready, but the operator WhatsApp number still needs to be added in site-config.js.</strong>')}};
-  modalClose.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});field('m-vehicle').addEventListener('change',e=>{state.vehicle=e.target.value;updateFare()});field('m-service').addEventListener('change',e=>{state.service=e.target.value;syncOutstationFields(state.service);updateFare()});field('m-trip').addEventListener('change',updateFare);field('m-days').addEventListener('input',updateFare);field('m-distance').addEventListener('input',updateFare);['m-pickup','m-drop'].forEach(id=>field(id).addEventListener('input',()=>{if(field('m-service').value==='Outstation')updateFare()}));
-  modal.querySelectorAll('[data-next]').forEach(btn=>btn.addEventListener('click',()=>{let n=Number(btn.dataset.next);if(n===2){let missing=['m-pickup','m-drop','m-date','m-time'].find(id=>!val(id));if(missing){field(missing).focus();field(missing).reportValidity();return}if(field('m-service').value==='Outstation'&&(!field('m-days').reportValidity()||!Number.isInteger(Number(field('m-days').value))))return;if(field('m-service').value==='Outstation'&&field('m-distance').value&&!field('m-distance').reportValidity())return;if(field('m-date').value<new Date().toISOString().slice(0,10)){field('m-date').setCustomValidity('Choose today or a future date.');field('m-date').reportValidity();field('m-date').setCustomValidity('');return}}if(n===3&&!field('m-vehicle').value)return;if(n===4){let bad=['m-name','m-phone'].find(id=>!field(id).reportValidity());if(bad)return;if(!/^[0-9+() -]{8,18}$/.test(val('m-phone'))){field('m-phone').setCustomValidity('Enter a valid phone number.');field('m-phone').reportValidity();field('m-phone').setCustomValidity('');return}}showStep(n)}));
+  modalClose.addEventListener('click',closeModal);
+  modal.addEventListener('click',event=>{if(event.target===modal)closeModal()});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+  field('m-vehicle').addEventListener('change',event=>{state.vehicle=event.target.value;updateFare()});
+  field('m-service').addEventListener('change',event=>{
+    state.service=event.target.value;
+    syncTripFields('m',state.service);
+  });
+  modal.querySelectorAll('[data-next]').forEach(button=>button.addEventListener('click',()=>{
+    const step=Number(button.dataset.next);
+    if(step===2&&modal.querySelector('[data-step="1"]').classList.contains('active')&&!validateTrip('m',state.service))return;
+    showStep(step);
+  }));
   modal.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const items=[...modal.querySelectorAll('button:not([disabled]),a[href]:not([aria-disabled="true"]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])')].filter(el=>el.offsetParent!==null);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
   document.querySelectorAll('[data-book-service]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.bookService,b.dataset.vehicle)));
-  document.querySelector('[data-send-booking]').addEventListener('click',()=>{const bad=['m-name','m-phone'].find(id=>!field(id).reportValidity());if(bad)return;if(!/^[0-9+() -]{8,18}$/.test(val('m-phone'))){field('m-phone').setCustomValidity('Enter a valid phone number.');field('m-phone').reportValidity();field('m-phone').setCustomValidity('');return}if(!cfg.whatsappNumber){return}updateSummary();document.querySelector('#confirm-whatsapp').click()});
+  document.querySelector('[data-send-booking]').addEventListener('click',()=>{
+    if(!validate('m-vehicle')||!validate('m-name',/\p{L}/u.test(val('m-name'))?'':'Enter your name.')
+      ||!validatePhone('m-phone')||!validate('m-email')||!validate('m-request'))return;
+    const now=bookingTime();
+    if(val('m-date')<now.date||(val('m-date')===now.date&&val('m-time')<=now.time)){
+      showStep(1,false);
+      validateTrip('m',state.service);
+      return;
+    }
+    if(!String(cfg.whatsappNumber||'').replace(/\D/g,'')){showStep(4);return}
+    updateSummary();
+    field('confirm-whatsapp').click();
+  });
   const localRateRail=document.querySelector('[data-local-rate-carousel]');
   document.querySelectorAll('[data-local-rate-prev],[data-local-rate-next]').forEach(button=>button.addEventListener('click',()=>{if(!localRateRail)return;const card=localRateRail.querySelector('.local-rate-card');const direction=button.hasAttribute('data-local-rate-prev')?-1:1;localRateRail.scrollBy({left:direction*((card?.getBoundingClientRect().width||300)+18),behavior:'smooth'});}));
   document.querySelectorAll('[data-home-rate-prev],[data-home-rate-next]').forEach(button=>button.addEventListener('click',()=>{const rail=button.closest('.home-rate-shell')?.querySelector('[data-home-rate-carousel]');if(!rail)return;const card=rail.querySelector('.home-rate-card');const direction=button.hasAttribute('data-home-rate-prev')?-1:1;rail.scrollBy({left:direction*((card?.getBoundingClientRect().width||340)+18),behavior:'smooth'});}));
   document.querySelectorAll('[data-vehicle-carousel-prev],[data-vehicle-carousel-next]').forEach(button=>button.addEventListener('click',()=>{const rail=button.closest('.vehicle-carousel-shell')?.querySelector('[data-vehicle-carousel]');if(!rail)return;const card=rail.querySelector('.vehicle-card');const direction=button.hasAttribute('data-vehicle-carousel-prev')?-1:1;rail.scrollBy({left:direction*((card?.getBoundingClientRect().width||300)+18),behavior:'smooth'});}));
   document.querySelectorAll('a[href="#book"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const book=document.querySelector('#book');if(!book){openModal(page==='local-cabs'?'Local':page==='outstation-cabs'?'Outstation':'Airport');return}book.scrollIntoView({behavior:'smooth'});setTimeout(()=>field('q-pickup')?.focus({preventScroll:true}),350)}));
-  const quick=document.querySelector('#quick-book');if(quick){quick.addEventListener('submit',e=>{e.preventDefault();const missing=['q-pickup','q-drop','q-date','q-time','q-phone'].find(id=>!field(id).value);if(missing){field(missing).focus();return}if(!/^[0-9+() -]{8,18}$/.test(val('q-phone'))){field('q-phone').setCustomValidity('Enter a valid phone number.');field('q-phone').reportValidity();field('q-phone').setCustomValidity('');return}if(field('q-date').value<new Date().toISOString().slice(0,10)){field('q-date').setCustomValidity('Choose today or a future date.');field('q-date').reportValidity();field('q-date').setCustomValidity('');return}window.dataLayer.push({event:'booking_form_submit',page_path:location.pathname});window.dispatchEvent(new CustomEvent('groovy:conversion',{detail:{event:'booking_form_submit',page_path:location.pathname}}));openModal(document.querySelector('.service-tabs button.active').dataset.service);field('m-pickup').value=val('q-pickup');field('m-drop').value=val('q-drop');field('m-date').value=val('q-date');field('m-time').value=val('q-time');field('m-phone').value=val('q-phone');field('m-passengers').value=field('q-pax').value.split(' ')[0];field('m-days').value=field('q-days').value||'1';let quickName=field('q-vehicle').value;let v=data.vehicles.find(v=>v.name===quickName);if(v)state.vehicle=v.id})}
-  document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{state.service=b.dataset.service;field('m-service').value=state.service;syncOutstationFields(state.service)}));
+  const quick=field('quick-book');
+  if(quick){
+    field('q-date').min=bookingTime().date;
+    field('q-pax').addEventListener('change',syncQuickVehicles);
+    quick.querySelectorAll('.service-tabs button').forEach(button=>button.addEventListener('click',()=>{
+      quick.querySelectorAll('.service-tabs button').forEach(tab=>{
+        tab.classList.toggle('active',tab===button);
+        tab.setAttribute('aria-pressed',String(tab===button));
+      });
+      syncQuickVehicles();
+    }));
+    syncQuickVehicles();
+    quick.addEventListener('submit',event=>{
+      event.preventDefault();
+      const service=quick.querySelector('.service-tabs .active').dataset.service;
+      if(!validateTrip('q',service)||!validatePhone('q-phone'))return;
+      const payload={event:'booking_form_submit',page_path:location.pathname};
+      window.dataLayer.push(payload);
+      window.dispatchEvent(new CustomEvent('groovy:conversion',{detail:payload}));
+      openModal(service,val('q-vehicle'),true);
+    });
+  }
   const feedback=document.querySelector('#trip-feedback'),feedbackForm=document.querySelector('#trip-feedback-form');let feedbackStorageKey='nandi-trip-feedback-complete';
   const openTripFeedback=bookingId=>{feedbackStorageKey=`nandi-trip-feedback-${String(bookingId||'completed').replace(/[^a-zA-Z0-9_-]/g,'')}`;try{if(localStorage.getItem(feedbackStorageKey))return}catch{}if(!feedback.open)feedback.showModal()};
   feedback.querySelector('.feedback-close').addEventListener('click',()=>feedback.close());
