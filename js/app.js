@@ -23,7 +23,7 @@
 </div><div class="summary-box" id="fare-preview" aria-live="polite"></div><div class="field-grid"><div class="field"><label for="m-name">Your name</label><input id="m-name" required maxlength="100" autocomplete="name" placeholder="Your name"></div><div class="field"><label for="m-phone">Phone number</label><input id="m-phone" required type="tel" autocomplete="tel" placeholder="Mobile number"></div><div class="field full"><label for="m-email">Email (optional)</label><input id="m-email" type="email" maxlength="254" autocomplete="email" placeholder="Email address (optional)"></div><div class="field full"><label for="m-request">Anything else? (optional)</label><textarea id="m-request" maxlength="600" placeholder="Flight number, child seat, luggage…"></textarea></div></div><p class="status-message" id="booking-status" role="status">Review your request and tap Send in WhatsApp.</p><div class="modal-actions"><button class="btn btn-light" data-next="1">← Edit trip</button><button class="btn btn-primary" type="button" data-send-booking>Continue to WhatsApp ↗</button></div></div><div class="modal-step" data-step="4"><div class="summary-box" id="booking-summary"></div><div class="modal-actions"><button class="btn btn-light" data-next="2">← Edit</button><a class="btn whatsapp-cta" id="confirm-whatsapp" href="#contact-details" target="_blank" rel="noopener">Request confirmation ↗</a></div></div></div></div>`;
   const localVehicleNames=Object.fromEntries(data.vehicles.map(v=>[v.id,v.name]));
   const localVehicleSeats=Object.fromEntries(data.vehicles.map(v=>[v.id,v.seats]));
-  const bookCard=`<form class="booking-card" id="quick-book"><h2>Plan your ride</h2><div class="service-tabs" role="group" aria-label="Choose a service"><button type="button" class="active" aria-pressed="true" data-service="Airport">Airport</button><button type="button" aria-pressed="false" data-service="Local">Local</button><button type="button" aria-pressed="false" data-service="Outstation">Outstation</button></div><div class="field-grid"><div class="field"><label for="q-pickup">Pickup</label><input id="q-pickup" required maxlength="180" placeholder="Pickup area" autocomplete="street-address"></div><div class="field"><label for="q-drop">${page==='home'?'Destination':'Drop-off / destination'}</label><input id="q-drop" required maxlength="180" placeholder="Where to?"></div><div class="field"><label for="q-date">Date (IST)</label><input id="q-date" type="date" required></div><div class="field"><label for="q-time">Time (IST)</label><input id="q-time" type="time" required></div><div class="field full" data-outstation-only hidden><label for="q-days">Trip days</label><input id="q-days" type="number" min="1" max="30" step="1" inputmode="numeric" placeholder="Number of trip days"></div><div class="field full"><label for="q-phone">Your contact number</label><input id="q-phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Mobile number"></div><details class="booking-options"><summary><span>Add trip preferences</span><span class="booking-options-icon" aria-hidden="true">＋</span></summary><div class="booking-option-grid"><div class="field"><label for="q-pax">Passengers</label><select id="q-pax" required></select></div><div class="field"><label for="q-vehicle">Vehicle preference</label><select id="q-vehicle"><option value="">Any suitable vehicle</option></select></div></div></details></div><button class="btn btn-primary" type="submit">Continue <span>→</span></button></form>`;
+  const bookCard=`<form class="booking-card" id="quick-book"><h2>Plan your ride</h2><div class="service-tabs" role="group" aria-label="Choose a service"><button type="button" class="active" aria-pressed="true" data-service="Airport">Airport</button><button type="button" aria-pressed="false" data-service="Local">Local</button><button type="button" aria-pressed="false" data-service="Outstation">Outstation</button></div><div class="field-grid"><div class="field"><label for="q-pickup">Pickup</label><input id="q-pickup" required maxlength="180" placeholder="Pickup area" autocomplete="street-address"></div><div class="field"><label for="q-drop">${page==='home'?'Destination':'Drop-off / destination'}</label><input id="q-drop" required maxlength="180" placeholder="Where to?"></div><div class="field"><label for="q-date">Date (IST)</label><input id="q-date" type="date" required></div><div class="field"><label for="q-time">Time (IST)</label><input id="q-time" type="time" required></div><div class="field full" data-outstation-only hidden><label for="q-days">Trip days</label><input id="q-days" type="number" min="1" max="30" step="1" inputmode="numeric" placeholder="Number of trip days"></div><div class="field full"><label for="q-phone">Your contact number</label><input id="q-phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Mobile number"></div><details class="booking-options"><summary><span>Add trip preferences</span><span class="booking-options-icon" aria-hidden="true">＋</span></summary><div class="booking-option-grid"><div class="field"><label for="q-pax">Passengers</label><select id="q-pax"></select></div><div class="field"><label for="q-vehicle">Vehicle preference</label><select id="q-vehicle"><option value="">Any suitable vehicle</option></select></div></div></details></div><button class="btn btn-primary" type="submit">Continue <span>→</span></button></form>`;
   const vehicleCarousel=(mode)=>homeRateCarousel(mode);
   const homeRates=data.vehicles;
   const rateRows=(v,mode)=>v.groupOnly?[['Outstation · min. 300 km/day',v.outstation]]:mode==='airport'?[['Airport · up to 35 km',v.airport]]:mode==='local'?[['Local · 4 hr / 40 km',v.local4],['Local · 8 hr / 80 km',v.local8],['Local · full day / 300 km',v.fullDay]]:mode==='outstation'?[['Outstation · min. 300 km/day',v.outstation]]:[['Airport · up to 35 km',v.airport],['Local · 4 hr / 40 km',v.local4],['Local · 8 hr / 80 km',v.local8],['Local · full day / 300 km',v.fullDay],['Outstation · min. 300 km/day',v.outstation]];
@@ -67,7 +67,9 @@
   const state={service:'Airport',vehicle:'',bookingId:'',trigger:null,quickDraft:null};
   const field=id=>document.getElementById(id);
   const val=id=>field(id).value.trim();
-  ['m-passengers','q-pax'].forEach(id=>field(id)?.replaceChildren(...Array.from({length:21},(_,index)=>new Option(String(index+1),String(index+1)))));
+  const passengerOptions=()=>Array.from({length:21},(_,index)=>new Option(String(index+1),String(index+1)));
+  field('m-passengers').replaceChildren(...passengerOptions());
+  field('q-pax')?.replaceChildren(new Option('No. of passengers',''),...passengerOptions());
   const tripTypes={
     Airport:['One-way','Round-trip'],
     Local:['Local · 4 hours','Local · 8 hours','Local · Full day'],
@@ -104,7 +106,7 @@
     if(!select)return;
     const previous=select.value;
     select.replaceChildren(new Option('Any suitable vehicle',''),
-      ...vehiclesFor(service,val('q-pax')).map(vehicle=>new Option(vehicle.name,vehicle.id)));
+      ...vehiclesFor(service,val('q-pax')||'1').map(vehicle=>new Option(vehicle.name,vehicle.id)));
     if([...select.options].some(option=>option.value===previous))select.value=previous;
     syncTripFields('q',service);
   };
@@ -159,7 +161,7 @@
       syncTripFields('m',service);
       if(quickValues){
         const mapping={pickup:'pickup',drop:'drop',date:'date',time:'time',phone:'phone',pax:'passengers'};
-        Object.entries(mapping).forEach(([source,target])=>{field('m-'+target).value=quickValues[source]});
+        Object.entries(mapping).forEach(([source,target])=>{field('m-'+target).value=source==='pax'?quickValues.pax||'1':quickValues[source]});
         if(service==='Outstation')field('m-days').value=quickValues.days;
       }
       state.quickDraft=draft;
@@ -209,7 +211,8 @@
       return validate(time,'Choose a future pickup time in Bengaluru (IST).');
     if(service==='Outstation'&&!validate(prefix+'-days'))return false;
     const passengers=prefix==='q'?'q-pax':'m-passengers';
-    return validate(passengers,vehiclesFor(service,val(passengers)).length?'':'Choose a passenger count supported by this service.');
+    const count=val(passengers)||(prefix==='q'?'1':'');
+    return validate(passengers,vehiclesFor(service,count).length?'':'Choose a passenger count supported by this service.');
   };
   const normalizedPlace=value=>String(value||'').toLocaleLowerCase('en-IN').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   const knownRouteDistance=()=>{const pickup=normalizedPlace(val('m-pickup')),drop=normalizedPlace(val('m-drop')),bengaluru=['bengaluru','bangalore','blr'].some(name=>pickup.includes(name)||drop.includes(name));if(!bengaluru)return null;const fromBengaluru=['bengaluru','bangalore','blr'].some(name=>pickup.includes(name));const place=fromBengaluru?drop:pickup;const route=data.routes.find(item=>{const name=normalizedPlace(item.name);return name&&place.includes(name)});const match=route?.distance?.match(/([\d,]+)\s*km/i);if(!match)return null;const km=Number(match[1].replaceAll(',',''));return km*(field('m-trip').value==='Round-trip'?2:1)};
