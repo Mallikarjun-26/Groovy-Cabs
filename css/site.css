@@ -473,7 +473,7 @@ img,svg,video,canvas{max-width:100%}
 .vehicle-carousel-rail>.vehicle-card>.vehicle-tag{top:11px;left:11px}
 
 /* Booking labels stay accessible while the form keeps a clean visual layout. */
-.booking-card .field label:not([for="q-date"],[for="q-time"]),.booking-modal .field label:not([for="m-date"],[for="m-time"]){position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.booking-card .field label,.booking-modal .field label{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .booking-card .booking-kicker,.booking-modal [data-booking-kicker]{display:none!important}
 
 /* Center the homepage hero on mobile for a balanced, focused first view. */
@@ -486,7 +486,6 @@ img,svg,video,canvas{max-width:100%}
 }
 
 /* Booking form: restore clear date/time labels and contrast for the next-step action. */
-.modal-step .field:has(#m-date) label,.modal-step .field:has(#m-time) label{position:static!important;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;border:0;color:#536058;font-size:.76rem;line-height:1.35}
 .modal-actions .btn-primary{background:linear-gradient(135deg,#94e65c,#81da46 58%,#70c93d)!important;color:#172019!important;border-color:#6dbd3d!important;box-shadow:0 8px 22px #406d2830,inset 0 1px 0 #ffffff9c}
 .modal-actions .btn-primary:hover{background:linear-gradient(135deg,#a8ed79,#8ce34f 58%,#7bd447)!important;color:#142018!important}
 
@@ -538,9 +537,8 @@ main .hero-copy>p,main .page-hero .wrap>p,main .section-head>p,main .journey-hea
 
 /* Mobile booking: keep date and time labels and native values legible. */
 @media(max-width:760px){
-  #quick-book .field:has(#q-date)>label,#quick-book .field:has(#q-time)>label,.booking-modal .modal-step .field:has(#m-date)>label,.booking-modal .modal-step .field:has(#m-time)>label{position:static!important;display:block!important;width:auto!important;height:auto!important;padding:0!important;margin:0 0 2px!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important;border:0!important;color:#415346!important;font-size:.84rem!important;font-weight:var(--font-weight-subheading)!important;line-height:1.35!important;text-align:left}
-  #quick-book input[type=date],#quick-book input[type=time]{height:46px!important;min-height:46px;color:#17241c!important;-webkit-text-fill-color:#17241c!important;color-scheme:light;font-size:.92rem!important;opacity:1}
-  .booking-modal input[type=date],.booking-modal input[type=time]{height:48px!important;min-height:48px;color:#17241c!important;-webkit-text-fill-color:#17241c!important;color-scheme:light;font-size:.92rem!important;opacity:1}
+  #quick-book input[type=date],#quick-book input[type=time]{height:46px!important;min-height:46px;color:#17241c;color-scheme:light;font-size:.92rem!important;opacity:1}
+  .booking-modal input[type=date],.booking-modal input[type=time]{height:48px!important;min-height:48px;color:#17241c;color-scheme:light;font-size:.92rem!important;opacity:1}
 }
 
 #fare-preview .fare-vehicle-heading {
@@ -548,4 +546,31 @@ main .hero-copy>p,main .page-hero .wrap>p,main .section-head>p,main .journey-hea
   font-size: 1.15em;
   font-weight: 700;
   line-height: 1.3;
+}
+
+.date-time-field {
+  position: relative;
+}
+
+.date-time-prompt {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #626a63;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.date-time-field.has-value .date-time-prompt,
+.date-time-field:focus-within .date-time-prompt {
+  display: none;
+}
+
+:is(#quick-book, #booking-modal) .date-time-field:not(.has-value) input:not(:focus) {
+  color: transparent;
+}
+
+.date-time-field:not(.has-value) input:not(:focus)::-webkit-datetime-edit {
+  -webkit-text-fill-color: transparent;
 }
