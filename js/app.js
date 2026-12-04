@@ -106,7 +106,8 @@
     if(!select)return;
     const previous=select.value;
     select.replaceChildren(new Option('Any suitable vehicle',''),
-      ...vehiclesFor(service,val('q-pax')||'1').map(vehicle=>new Option(vehicle.name,vehicle.id)));
+      ...vehiclesFor(service,val('q-pax')||'1').map(vehicle=>new Option(
+        service==='Outstation'?vehicle.name+' · '+vehicle.seats+' seats':vehicle.name,vehicle.id)));
     if([...select.options].some(option=>option.value===previous))select.value=previous;
     syncTripFields('q',service);
   };
