@@ -203,53 +203,111 @@ input:focus,select:focus,textarea:focus,.route-card:focus-visible{outline-color:
 .vehicle-carousel-rail .vehicle-card .btn,.vehicle-carousel-rail .btn-light{background:linear-gradient(135deg,#fbfff5,#e5f5d9);border-color:#4e9234;color:#172019;box-shadow:0 6px 14px #37572324}
 .vehicle-carousel-rail .btn-light:hover{background:#fff}
 
-/* Fleet rate cards: crisp light surfaces, high-contrast prices, and one clear brand-green action. */
-.home-rate-card.local-rate-card{border:1px solid #d7e3d2;background:#fffefa;color:#19271e;box-shadow:0 12px 28px #17332112}
-.home-rate-card.local-rate-card:hover{border-color:#81da46;box-shadow:0 18px 36px #1733211c}
-.home-rate-card>img{background:linear-gradient(180deg,#fbfcf8 0%,#f1f5ed 100%);border-bottom:1px solid #e0e9db}
-.home-rate-card .local-rate-content h3{color:#1d432c}
-.home-rate-card .local-rate-content h3 span{color:#53655a}
-.home-rate-card .home-rate-prices{border-color:#dce7d8}
-.home-rate-card .home-rate-prices>div{border-color:#e1e9dd}
-.home-rate-card .home-rate-prices span{color:#435348;font-size:.82rem}
-.home-rate-card .home-rate-prices strong{color:#245334;font-size:.96rem;font-weight:700}
-.home-rate-card .vehicle-tag{border-color:#234c31;background:#234c31;color:#fff;box-shadow:0 5px 14px #17332128;backdrop-filter:none;-webkit-backdrop-filter:none}
-.home-rate-card .vehicle-tag-featured{border-color:#70bf3d;background:linear-gradient(120deg,#a0e56e,#81da46);color:#18311e}
-.home-rate-card .home-rate-enquire{min-height:46px;border:1px solid #65b833;border-radius:10px;background:linear-gradient(120deg,#9ce765 0%,#81da46 58%,#70c93d 100%);box-shadow:0 7px 16px #3d812329;color:#17251b;font-size:.86rem;font-weight:700}
-.home-rate-card .home-rate-enquire:hover{background:linear-gradient(120deg,#b0ee82 0%,#90e353 58%,#7ad344 100%);box-shadow:0 10px 20px #3d812333}
-.home-rate-card .home-rate-enquire:focus-visible{outline:3px solid #234c31;outline-offset:3px}
-@media(max-width:760px){.home-rate-card .home-rate-prices span{font-size:.82rem}.home-rate-card .home-rate-prices strong{font-size:.94rem}}
+/* Sage and Forest fleet rate cards */
+.home-rate-card.local-rate-card {
+  --fleet-sage: #e8f0e4;
+  --fleet-ink: #1c3928;
+  --fleet-forest: #2f6245;
+  --fleet-border: #bdd0be;
+  --fleet-detail: #395247;
+  padding-top: 42px;
+  border: 1px solid var(--fleet-border);
+  border-top: 3px solid var(--fleet-forest);
+  background: var(--fleet-sage);
+  color: var(--fleet-ink);
+  box-shadow: 0 16px 34px #1c392824, inset 0 1px #ffffffb8;
+}
 
-/* Silver fleet cards: confident neutral surfaces, dark readable rates, and Groovy green accents. */
-.home-rate-card.local-rate-card{border:1px solid #93a0aa;border-top:3px solid #79d342;background:linear-gradient(145deg,#eef1f4 0%,#d9dfe4 54%,#c8d0d7 100%);color:#1b2821;box-shadow:0 16px 34px #24313d24,inset 0 1px 0 #ffffffb8}
-.home-rate-card.local-rate-card:hover{border-color:#6dbd3d;border-top-color:#5ab92c;box-shadow:0 22px 42px #24313d32,inset 0 1px 0 #ffffffcc}
-.home-rate-card>img{background:linear-gradient(180deg,#f5f7f8 0%,#dfe4e8 100%);border-bottom:1px solid #b7c0c7}
-.home-rate-card .local-rate-content h3{color:#193d2a}
-.home-rate-card .local-rate-content h3 span{color:#405248}
-.home-rate-card .home-rate-prices{border-color:#aeb8c0}
-.home-rate-card .home-rate-prices>div{border-color:#b8c1c8}
-.home-rate-card .home-rate-prices span{color:#35453c;font-size:.82rem}
-.home-rate-card .home-rate-prices strong{color:#174a2b;font-size:.96rem;font-weight:700}
-.home-rate-card .home-rate-note{display:none!important}
-.home-rate-card .vehicle-tag{border-color:#1f4930;background:#1f4930;color:#fff;box-shadow:0 5px 14px #172a1f35;backdrop-filter:none;-webkit-backdrop-filter:none}
-.home-rate-card .vehicle-tag-featured{border-color:#5cae32;background:linear-gradient(120deg,#a0e56e,#79d342);color:#17321e}
-.home-rate-card .home-rate-enquire{min-height:46px;border:1px solid #5bae31;border-radius:10px;background:linear-gradient(120deg,#9ae763 0%,#79d342 58%,#62be31 100%);box-shadow:0 8px 18px #367b2738;color:#17251b;font-size:.86rem;font-weight:700}
-.home-rate-card .home-rate-enquire:hover{background:linear-gradient(120deg,#b0ed82 0%,#8ade4e 58%,#6aca39 100%);box-shadow:0 11px 22px #367b2742}
-.home-rate-card .home-rate-enquire:focus-visible{outline:3px solid #193d2a;outline-offset:3px}
+.home-rate-card.local-rate-card:hover {
+  border-color: var(--fleet-forest);
+  box-shadow: 0 22px 42px #1c392832, inset 0 1px #ffffffcc;
+}
 
-/* Vehicle image scale and tag clarity: consistent vehicle footprint, readable labels, and filled silver panels. */
-.home-rate-card.local-rate-card .local-rate-content{background:linear-gradient(145deg,#d4dbe1 0%,#c5cdd4 58%,#b9c2ca 100%)}
-.home-rate-card>img[alt^="Innova Crysta"]{transform:scale(1.17)}
-.home-rate-card>img[alt^="Tempo Traveller"]{transform:scale(1.2,1.04)}
-.home-rate-card>img[alt^="Mini Bus"]{transform:scale(1.04)}
-.home-rate-card>.vehicle-tag{top:12px;left:12px;z-index:3;display:inline-flex;width:max-content;max-width:calc(100% - 24px);min-height:32px;align-items:center;padding:0 12px;border:1px solid #163a26;border-radius:999px;background:#163a26;color:#fff;font-size:.7rem;font-weight:700;line-height:1;letter-spacing:.025em;white-space:nowrap;box-shadow:0 5px 14px #101a1340}
-.home-rate-card>.vehicle-tag-featured{border-color:#4d982c;background:linear-gradient(120deg,#a0e56e,#79d342);color:#17321e}
-@media(max-width:760px){.home-rate-card>img[alt^="Innova Crysta"]{transform:scale(1.16)}.home-rate-card>img[alt^="Tempo Traveller"]{transform:scale(1.18,1.03)}.home-rate-card>img[alt^="Mini Bus"]{transform:scale(1.04)}}
+.home-rate-card > img {
+  height: 180px !important;
+  min-height: 180px !important;
+  max-height: 180px !important;
+  flex-basis: 180px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  background: linear-gradient(180deg, #f4f8f1, var(--fleet-sage)) !important;
+  border-bottom: 1px solid var(--fleet-border);
+}
 
-/* Keep every vehicle fully in frame and put a consistent golden label above the photo. */
-.home-rate-card.local-rate-card{padding-top:42px}
-.home-rate-card>img{height:180px!important;min-height:180px!important;max-height:180px!important;flex-basis:180px!important;object-fit:contain!important;object-position:center!important;transform:none!important;background:linear-gradient(180deg,#eef1f4,#d2d9df)!important}
-.home-rate-card>.vehicle-tag,.home-rate-card>.vehicle-tag-featured{top:7px;left:12px;min-height:29px;padding-inline:13px;border:1px solid #d2ad46;border-radius:999px;background:#806000!important;color:#fff!important;font-size:.7rem;font-weight:700;letter-spacing:.02em;box-shadow:0 4px 10px #26313b30;backdrop-filter:none;-webkit-backdrop-filter:none}
+.home-rate-card.local-rate-card .local-rate-content {
+  background: var(--fleet-sage);
+}
+
+.home-rate-card .local-rate-content h3,
+.home-rate-card .home-rate-prices strong {
+  color: var(--fleet-ink);
+}
+
+.home-rate-card .local-rate-content h3 span,
+.home-rate-card .home-rate-prices span {
+  color: var(--fleet-detail);
+}
+
+.home-rate-card .home-rate-prices,
+.home-rate-card .home-rate-prices > div {
+  border-color: var(--fleet-border);
+}
+
+.home-rate-card .home-rate-prices span { font-size: .82rem; }
+.home-rate-card .home-rate-prices strong { font-size: .96rem; font-weight: 700; }
+.home-rate-card .home-rate-note { display: none !important; }
+
+.home-rate-card > .vehicle-tag,
+.home-rate-card > .vehicle-tag-featured {
+  top: 7px;
+  left: 12px;
+  z-index: 3;
+  display: inline-flex;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  min-height: 29px;
+  align-items: center;
+  padding: 0 13px;
+  border: 1px solid var(--fleet-border);
+  border-radius: 999px;
+  background: #d4e5d2;
+  color: var(--fleet-ink);
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px #1c39281a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.home-rate-card .home-rate-enquire {
+  min-height: 46px;
+  border: 1px solid var(--fleet-forest);
+  border-radius: 10px;
+  background: var(--fleet-forest);
+  color: #fff;
+  box-shadow: 0 8px 18px #1c39282e;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.home-rate-card .home-rate-enquire:hover {
+  background: #254f37;
+  color: #fff;
+  box-shadow: 0 11px 22px #1c392838;
+}
+
+.home-rate-card .home-rate-enquire:focus-visible {
+  outline: 3px solid var(--fleet-ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .home-rate-card .home-rate-prices strong { font-size: .94rem; }
+}
 
 /* Mobile polish: center page content and keep route browsing inside a one-card carousel. */
 @media(max-width:760px){
