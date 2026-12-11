@@ -46,3 +46,12 @@
   border-radius: clamp(9px, 1.7vw, 15px);
   background: #101c12;
 }
+
+.home-video-frame {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .home-video-frame { order: 2; }
+}
