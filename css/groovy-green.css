@@ -538,15 +538,15 @@ body,
 
   .mobile-cta-contact .mobile-whatsapp,
   .mobile-cta-contact .mobile-whatsapp:hover {
-    background: #fff;
-    border: 1px solid #d4e2d7;
+    background: #25d366;
   }
 
   .mobile-cta-contact .mobile-whatsapp .whatsapp-icon {
     width: 34px;
     height: 34px;
     flex-basis: 34px;
-    background: url('../assets/whatsapp-mark.svg') center / contain no-repeat;
+    background: #fff;
+    mask: url('../assets/whatsapp-mark.svg') center / contain no-repeat;
     fill: transparent;
   }
 
