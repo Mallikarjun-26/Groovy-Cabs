@@ -498,10 +498,50 @@ main>.contact-section .owner-profile-top .owner-designation{font-size:.95rem!imp
 /* White page surfaces, with photo banners and component colours preserved. */
 body,
 #app > .nav,
-#app > .footer,
 #app > main > .section.soft,
 #app > main > .about-story,
 #app > main > .route-simple-heading,
 #app > main > .page-hero:not(.page-hero-airport, .page-hero-local, .page-hero-outstation) {
   background: #fff;
+}
+
+@media (max-width: 760px) {
+  .mobile-cta .mobile-cta-contact {
+    left: auto;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .mobile-cta-contact .mobile-whatsapp,
+  .mobile-cta-contact .mobile-whatsapp:hover {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 50%;
+    background: #12853d;
+    border-color: #12853d;
+    color: #fff;
+  }
+
+  .mobile-cta-contact .mobile-whatsapp .whatsapp-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .mobile-cta-contact .mobile-whatsapp span {
+    display: none;
+  }
+
+  .mobile-cta-contact .mobile-call {
+    flex: 0 0 auto;
+    padding-inline: 14px;
+    border-radius: 999px;
+  }
 }
