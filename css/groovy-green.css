@@ -923,3 +923,14 @@ main > .page-hero-local::after {
     align-items: center;
   }
 }
+
+@media (max-width: 760px) {
+  #app > .footer .footer-bottom {
+    align-items: center;
+  }
+
+  #app > .footer .footer-bottom > span {
+    width: 100%;
+    text-align: center;
+  }
+}
