@@ -792,3 +792,51 @@ main > .page-hero-local::after {
   #app > .footer .footer-grid > div:nth-child(4) { grid-column: auto; }
   #app > .footer .footer-grid > div:nth-child(4) .footer-links { flex-direction: column; }
 }
+
+/* Brief motion at entry points and in response to interaction. */
+@keyframes groovy-heading-arrive {
+  from { translate: 0 12px; }
+  to { translate: 0 0; }
+}
+
+@keyframes groovy-booking-step {
+  from { opacity: .82; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main > .hero .hero-copy h1,
+  #main > :is(.page-hero, .routes-index, .route-simple-heading, .about-story) h1 {
+    animation: groovy-heading-arrive 480ms cubic-bezier(.2, .75, .25, 1) both !important;
+  }
+
+  .booking-modal.open .modal-step.active {
+    animation: groovy-booking-step 220ms ease-out both;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #main .route-photo {
+      transition: scale 360ms cubic-bezier(.2, .75, .25, 1);
+    }
+
+    #main .route-card:is(:hover, :focus-within) .route-photo {
+      scale: 1.035;
+    }
+
+    #main .home-rate-enquire {
+      transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms ease;
+    }
+
+    #main .home-rate-enquire:is(:hover, :focus-visible) {
+      translate: 0 -2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main :is(.route-card, .home-rate-card, .route-photo, .home-rate-enquire, .faq-q > span:last-child),
+  .booking-modal .modal-progress span {
+    animation: none;
+    transition: none;
+  }
+}
