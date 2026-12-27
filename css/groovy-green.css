@@ -840,3 +840,37 @@ main > .page-hero-local::after {
     transition: none;
   }
 }
+
+/* Offset neighboring cards as they enter the viewport or a carousel. */
+@keyframes groovy-card-wave {
+  0% { translate: 0 0; }
+  48% { translate: 0 var(--card-wave-offset, -8px); }
+  100% { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #main :is(.route-card, .local-rate-card, .vehicle-card, .route-rate-card, .attraction-card,
+      .journey-promise-card, .journey-steps-card, .contact-profile-card, .contact-details-card,
+      .about-team-gallery > figure) {
+      animation: groovy-card-wave linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 100%;
+    }
+
+    #main :is(.route-card, .local-rate-card, .vehicle-card, .route-rate-card, .attraction-card,
+      .journey-steps-card, .contact-details-card, .about-team-gallery > figure):nth-child(even) {
+      --card-wave-offset: 8px;
+    }
+
+    #main :is(.route-carousel, .local-rate-carousel, .vehicle-carousel-rail) > :is(.route-card, .local-rate-card, .vehicle-card) {
+      animation-timeline: view(inline);
+    }
+
+    @media (min-width: 1024px) {
+      #main .routes-index .route-carousel > .route-card {
+        animation-timeline: view(block);
+      }
+    }
+  }
+}
