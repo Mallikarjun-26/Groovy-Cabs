@@ -627,7 +627,17 @@ main > .page-hero-local::after {
     aspect-ratio: 1000 / 617;
   }
 
-  main > .page-hero-local::before {
+  main > .page-hero-airport {
+    min-height: 0;
+    aspect-ratio: 1280 / 853;
+  }
+
+  main > .page-hero-outstation {
+    min-height: 0;
+    aspect-ratio: 1000 / 657;
+  }
+
+  main > :is(.page-hero-airport, .page-hero-local, .page-hero-outstation)::before {
     background-size: 100% auto;
   }
 }
