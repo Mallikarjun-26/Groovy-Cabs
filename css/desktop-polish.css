@@ -323,3 +323,16 @@
     aspect-ratio: 16 / 10;
   }
 }
+
+@media (min-width: 1024px) {
+  .routes-index .route-carousel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .routes-index .route-carousel-shell > .carousel-controls {
+    display: none;
+  }
+}

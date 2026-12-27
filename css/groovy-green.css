@@ -604,3 +604,11 @@ main > :is(.page-hero-airport, .page-hero-local, .page-hero-outstation) h1 {
     line-height: 1.04;
   }
 }
+
+.page-hero-local::before {
+  filter: none;
+}
+
+main > .page-hero-local::after {
+  background: radial-gradient(ellipse at center, #07110b53, transparent 72%);
+}
