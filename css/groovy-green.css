@@ -510,13 +510,16 @@ body,
     left: auto;
     right: max(16px, env(safe-area-inset-right));
     bottom: calc(16px + env(safe-area-inset-bottom));
+    flex-direction: column;
     align-items: center;
+    gap: 10px;
     padding: 0;
     border: 0;
     background: transparent;
     box-shadow: none;
   }
 
+  .mobile-cta-contact .mobile-call,
   .mobile-cta-contact .mobile-whatsapp,
   .mobile-cta-contact .mobile-whatsapp:hover {
     flex: 0 0 auto;
@@ -524,9 +527,18 @@ body,
     height: 56px;
     min-width: 56px;
     border-radius: 50%;
-    background: #12853d;
-    border-color: #12853d;
+    padding: 0;
+    border: 0;
     color: #fff;
+  }
+
+  .mobile-cta-contact .mobile-call {
+    background: #24472c;
+  }
+
+  .mobile-cta-contact .mobile-whatsapp,
+  .mobile-cta-contact .mobile-whatsapp:hover {
+    background: #12853d;
   }
 
   .mobile-cta-contact .mobile-whatsapp .whatsapp-icon {
@@ -535,13 +547,13 @@ body,
     flex-basis: 30px;
   }
 
-  .mobile-cta-contact .mobile-whatsapp span {
-    display: none;
+  .mobile-cta-contact .mobile-call .phone-icon {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
   }
 
-  .mobile-cta-contact .mobile-call {
-    flex: 0 0 auto;
-    padding-inline: 14px;
-    border-radius: 999px;
+  .mobile-cta-contact .mobile-contact-btn span {
+    display: none;
   }
 }
