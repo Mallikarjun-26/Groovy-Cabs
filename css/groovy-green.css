@@ -960,3 +960,9 @@ main > .page-hero-local::after {
 #main > .section > .legal p {
   margin: 0 0 1em;
 }
+
+#app > #main:has(> .section > .legal),
+#app > #main:has(> .section > .legal) > :is(.page-hero, .section),
+#app > #main > .section > article.legal {
+  background: #fff;
+}
