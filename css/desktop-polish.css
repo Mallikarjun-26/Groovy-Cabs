@@ -293,3 +293,33 @@
     transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
 }
+
+@media (min-width: 1024px) {
+  main > .section:has(.route-carousel-shell) {
+    padding-bottom: 28px;
+  }
+
+  main > .section:has(.route-carousel-shell) + .journey-overview {
+    padding-top: 36px;
+  }
+
+  main > .routes-index {
+    padding-bottom: 36px;
+  }
+
+  .route-carousel {
+    gap: 20px;
+    padding: 8px 0 14px;
+  }
+
+  .route-carousel > .route-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 0;
+  }
+
+  .route-carousel .route-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
