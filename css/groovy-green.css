@@ -605,26 +605,18 @@ main > :is(.page-hero-airport, .page-hero-local, .page-hero-outstation) h1 {
   }
 }
 
-main > .page-hero-local::before {
-  background-image: url('https://images.unsplash.com/photo-1644779504736-ed346f96a7bf?auto=format&fit=crop&w=2000&q=85');
-  background-position: center;
+.page-hero-local::before {
   filter: none;
-  transform: none;
+}
+
+main > .page-hero-local::after {
+  background: radial-gradient(ellipse at center, #07110b53, transparent 72%);
 }
 
 @media (min-width: 761px) {
-  main > .page-hero-local {
-    min-height: clamp(480px, 78svh, 800px);
-    background: #163b50;
-  }
-
   main > :is(.page-hero-airport, .page-hero-local, .page-hero-outstation)::before {
     background-size: contain;
     background-position: center;
     transform: none;
   }
-}
-
-main > .page-hero-local::after {
-  background: radial-gradient(ellipse at center, #07110b53, transparent 72%);
 }
