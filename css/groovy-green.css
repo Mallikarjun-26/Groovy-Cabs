@@ -926,3 +926,5 @@ main > .page-hero-local::after {
     text-align: center;
   }
 }
+
+#app > .footer .footer-contact .footer-phone { color: #000; }
