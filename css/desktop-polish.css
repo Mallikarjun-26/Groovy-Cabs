@@ -336,3 +336,33 @@
     display: none;
   }
 }
+
+/* The Routes index lists every destination in a vertical grid. */
+#main > .routes-index .route-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+#main > .routes-index .route-carousel-shell > .carousel-controls {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  #main > .routes-index .route-carousel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 761px) {
+  #main > .routes-index .route-carousel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main > .routes-index .route-carousel > .route-card {
+    animation-timeline: view(block);
+  }
+}
