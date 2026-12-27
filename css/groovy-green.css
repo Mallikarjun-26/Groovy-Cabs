@@ -928,3 +928,35 @@ main > .page-hero-local::after {
 }
 
 #app > .footer .footer-contact .footer-phone { color: #000; }
+
+/* Reading layout for Booking Terms and Privacy. */
+#main:has(> .section > .legal) > .page-hero > .wrap {
+  text-align: center;
+}
+
+#main:has(> .section > .legal) > .section {
+  padding-block: clamp(26px, 5vw, 64px);
+}
+
+#main > .section > article.legal {
+  width: min(100% - 36px, 760px);
+  margin-inline: auto;
+  font-size: clamp(1rem, .96rem + .2vw, 1.1rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+#main > .section > .legal :is(p, li) {
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+}
+
+#main > .section > .legal h2 {
+  margin: 1.5em auto .5em;
+  text-align: center;
+}
+
+#main > .section > .legal p {
+  margin: 0 0 1em;
+}
