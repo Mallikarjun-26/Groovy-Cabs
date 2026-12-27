@@ -613,7 +613,7 @@ main > .page-hero-local::before {
 }
 
 @media (min-width: 761px) {
-  main > :is(.page-hero-airport, .page-hero-local, .page-hero-outstation) {
+  main > .page-hero-local {
     min-height: clamp(480px, 78svh, 800px);
     background: #163b50;
   }
@@ -621,12 +621,10 @@ main > .page-hero-local::before {
   main > :is(.page-hero-airport, .page-hero-local, .page-hero-outstation)::before {
     background-size: contain;
     background-position: center;
-    filter: none;
     transform: none;
   }
 }
 
-
-main > :is(.page-hero-airport, .page-hero-local, .page-hero-outstation)::after {
+main > .page-hero-local::after {
   background: radial-gradient(ellipse at center, #07110b53, transparent 72%);
 }
