@@ -881,26 +881,18 @@ main > .page-hero-local::after {
   gap: 7px;
 }
 
-#app > .footer .footer-contact-icons {
-  display: flex;
+#app > .footer .footer-contact .footer-phone {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
+  min-height: 44px;
+  color: #000;
 }
 
-#app > .footer .footer-contact-icons a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #28432440;
-  border-radius: 50%;
-  background: #fff;
-  color: #24472c;
-}
-
-#app > .footer .footer-contact-icons :is(svg, img) {
-  width: 23px;
-  height: 23px;
+#app > .footer .footer-phone .phone-icon {
+  width: 16px;
+  height: 16px;
   fill: currentColor;
 }
 
