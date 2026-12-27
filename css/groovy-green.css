@@ -494,3 +494,14 @@ main>.contact-section .owner-profile-top .owner-designation{font-size:.95rem!imp
 /* Home feature photo: Manoa Angelo, Unsplash (Unsplash License). */
 .photo-panel{background:linear-gradient(0deg,#09170fc7 0%,#09170f35 34%,#09170f00 72%),radial-gradient(ellipse at center,#0000 48%,#07110b55 100%),url('../assets/munnar-tea-hills.webp') center/cover!important}
 .photo-caption{right:16px!important;bottom:14px!important;left:16px!important;width:auto!important;max-width:none!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;text-align:center!important;color:#fff!important;font-size:clamp(.86rem,2vw,1.15rem)!important;font-style:normal!important;font-weight:600!important;line-height:1.2!important;text-shadow:0 2px 12px #06110be8!important}
+
+/* White page surfaces, with photo banners and component colours preserved. */
+body,
+#app > .nav,
+#app > .footer,
+#app > main > .section.soft,
+#app > main > .about-story,
+#app > main > .route-simple-heading,
+#app > main > .page-hero:not(.page-hero-airport, .page-hero-local, .page-hero-outstation) {
+  background: #fff;
+}
