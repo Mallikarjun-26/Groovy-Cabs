@@ -874,3 +874,52 @@ main > .page-hero-local::after {
     }
   }
 }
+
+#app > .footer .footer-grid .footer-contact {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+#app > .footer .footer-contact-icons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+#app > .footer .footer-contact-icons a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #28432440;
+  border-radius: 50%;
+  background: #fff;
+  color: #24472c;
+}
+
+#app > .footer .footer-contact-icons :is(svg, img) {
+  width: 23px;
+  height: 23px;
+  fill: currentColor;
+}
+
+#app > .footer .footer-contact .footer-location {
+  margin: 0 auto;
+  max-width: 32ch;
+  font-style: normal;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  #app > .footer .footer-grid > div,
+  #app > .footer .footer-bottom {
+    text-align: center;
+  }
+
+  #app > .footer .footer-links {
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+  }
+}
