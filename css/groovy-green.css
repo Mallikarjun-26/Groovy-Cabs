@@ -688,3 +688,75 @@ main > .page-hero-local::after {
   text-align: justify;
   text-align-last: start;
 }
+
+#main :is(.journey-promise-card, .journey-steps-card, .route-copy, .local-rate-content) {
+  text-align: center;
+}
+
+#main .journey-promise-card > p {
+  margin-inline: auto;
+}
+
+#main .journey-promise-card li,
+#main .journey-steps-card ol li {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 5px;
+}
+
+#main .faq-q {
+  position: relative;
+  justify-content: center;
+  padding-inline: 42px;
+  text-align: center;
+}
+
+#main .faq-q > span:first-child {
+  display: block;
+}
+
+#main .faq-q > span:first-child::before,
+#main .faq-q > span:last-child {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+#main .faq-q > span:first-child::before { inset-inline-start: 0; }
+#main .faq-q > span:last-child { inset-inline-end: 0; }
+#main .faq-a {
+  margin-inline: auto;
+  padding-inline: 12px;
+  text-align: justify;
+  text-align-last: start;
+}
+
+#app > .footer {
+  padding-block: 28px 16px;
+  text-align: center;
+}
+
+#app > .footer .footer-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 20px;
+  padding-bottom: 12px;
+}
+
+#app > .footer .footer-grid > div { min-width: 0; }
+#app > .footer h3 { margin: 0 0 6px; font-size: .9rem; }
+#app > .footer :is(p, .footer-links) {
+  margin-inline: auto;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+#app > .footer .footer-links { justify-items: center; gap: 5px; }
+#app > .footer .brand { justify-content: center; }
+#app > .footer .brand-logo-frame { width: 122px; height: 53px; flex-basis: 122px; }
+#app > .footer .footer-bottom { justify-content: center; padding-top: 9px; font-size: .75rem; }
+
+@media (max-width: 760px) {
+  #app > .footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  #app > .footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #app > .footer .footer-grid > div:nth-child(4) .footer-links { justify-content: center; }
+  #app > .footer .footer-grid > div:nth-child(4) .footer-links .whatsapp-link { margin-inline: 0; }
+}
